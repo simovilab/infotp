@@ -89,29 +89,31 @@ Documentación de la ejecución del proyecto InfoTP.
 
 ## Direcciones URL
 
-| Código | Nombre                        | `<dominio>`                      |
-| ------ | ----------------------------- | -------------------------------- |
-| C1P1   | Documentación GTFS            | `/gtfs/`                         |
-| C1P2   | Publicación GTFS Schedule     | `/gtfs/schedule/feed.zip`        |
-| C1P3   | Gobernanza                    | N/A                              |
-| C2P1   | Base de datos                 | N/A                              |
-| C2P2   | Editor web GTFS               | `gtfs/editor/`                   |
-| C2P3   | Documentación editor GTFS     | `/gtfs/editor/documentacion/`    |
-| C3P1   | Documentación alertas         | `/gtfs/alertas`                  |
-| C3P2   | Sistema web de alertas        | `/gtfs/editor/alertas`           |
-| C4P1   | Datos estructurados           | `/api/`                          |
-| C4P2   | Datos en tiempo real          | `/api/`, `/ws/`                  |
-| C4P3   | Consultas semánticas          | `/mcp/`, `/sparql/`              |
-| C4P4   | Servicios computacionales     | `/api/otp/`                      |
-| C4P5   | Documentación APIs            | `/api/docs/`                     |
-| C5P1   | Sitio web oficial             | `/`                              |
-| C5P2   | Gestión de contenidos         | `/contenido/`                    |
-| C6P1   | Revisión de nomenclatura      | N/A                              |
-| C6P2   | Manual de comunicación visual | `/marca/`                        |
-| C6P3   | Manual de señalización        | `/marca/senalizacion/`           |
-| C6P4   | Generador de señalización     | `/marca/senalizacion/generador/` |
-| C7P1   | Estrategia de comunicación    | `/comunicacion/`                 |
-| C7P2   | Portafolio de comunicación    | `/comunicacion/portafolio/`      |
-| INF1   | Informes bimestrales          | N/A                              |
-| INF2   | Informes semestrales          | N/A                              |
-| INF3   | Informe final del proyecto    | N/A                              |
+`<dominio>` es el dominio principal del proyecto (por determinar).
+
+| Código | Nombre                        | _`<subdominio>.`_ + `<dominio>` + _`/<segmento>`_ |
+| ------ | ----------------------------- | ------------------------------------------------- |
+| C1P1   | Documentación GTFS            | `<dominio>/gtfs`                                  |
+| C1P2   | Publicación GTFS Schedule     | `<dominio>/gtfs/schedule/feed.zip`                |
+| C1P3   | Gobernanza                    | N/A                                               |
+| C2P1   | Base de datos                 | N/A                                               |
+| C2P2   | Editor web GTFS               | `<dominio>/gtfs/editor`                           |
+| C2P3   | Documentación editor GTFS     | `<dominio>/gtfs/editor/documentacion`             |
+| C3P1   | Documentación alertas         | `<dominio>/gtfs/alertas`                          |
+| C3P2   | Sistema web de alertas        | `<dominio>/gtfs/editor/alertas`                   |
+| C4P1   | Datos estructurados           | `api.<dominio>`                                   |
+| C4P2   | Datos en tiempo real          | `api.<dominio>` + [`/ws`, `/sse`, `/realtime`]    |
+| C4P3   | Consultas semánticas          | `mcp.<dominio>`, `api.<dominio>/sparql`           |
+| C4P4   | Servicios computacionales     | `api.<dominio>` + [`/otp`, `/eta`]                |
+| C4P5   | Documentación APIs            | `api.<dominio>/docs`                              |
+| C5P1   | Sitio web oficial             | `<dominio>/`                                      |
+| C5P2   | Gestión de contenidos         | `<dominio>/contenidos`                            |
+| C6P1   | Revisión de nomenclatura      | N/A                                               |
+| C6P2   | Manual de comunicación visual | `<dominio>/marca`                                 |
+| C6P3   | Manual de señalización        | `<dominio>/marca/senalizacion`                    |
+| C6P4   | Generador de señalización     | `<dominio>/marca/senalizacion/generador`          |
+| C7P1   | Estrategia de comunicación    | `<dominio>/comunicacion`                          |
+| C7P2   | Portafolio de comunicación    | `<dominio>/comunicacion/portafolio`               |
+| INF1   | Informes bimestrales          | N/A                                               |
+| INF2   | Informes semestrales          | N/A                                               |
+| INF3   | Informe final del proyecto    | N/A                                               |
