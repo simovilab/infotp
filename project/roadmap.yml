@@ -4,7 +4,9 @@ github:
 
   fields:
     item_kind: Item kind
+    start_month: Start month
     delivery_month: Delivery month
+    planned_start: Planned start
     planned_target: Planned target
 
 project:
