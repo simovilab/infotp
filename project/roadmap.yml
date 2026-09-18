@@ -1,0 +1,19 @@
+github:
+  organization: simovilab
+  project_number: 3
+
+  fields:
+    item_kind: Item kind
+    start_month: Start month
+    delivery_month: Delivery month
+    planned_start: Planned start
+    planned_target: Planned target
+
+project:
+  start_date: 2026-09-01
+  end_date: 2027-10-31
+  duration_months: 14
+
+sync:
+  product_item_kind: Product
+  expected_product_count: 21
