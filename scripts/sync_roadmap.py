@@ -44,10 +44,8 @@ def graphql(query, variables=None):
     try:
         with urllib.request.urlopen(request) as response:
             result = json.loads(response.read().decode("utf-8"))
-
     except urllib.error.HTTPError as error:
         body = error.read().decode("utf-8")
-
         raise RuntimeError(
             f"GitHub API request failed: HTTP {error.code}\n{body}"
         ) from error
@@ -70,24 +68,33 @@ def parse_date(value):
     return date.fromisoformat(str(value))
 
 
-def delivery_date(start_date, delivery_month):
-    """
-    Month 1 is the calendar month containing the project start date.
-
-    Example:
-        start = 2026-09-01
-        delivery_month = 3
-        result = 2026-11-30
-    """
-
+def month_coordinates(start_date, project_month):
     absolute_month = (
         start_date.year * 12
         + (start_date.month - 1)
-        + (delivery_month - 1)
+        + (project_month - 1)
     )
 
     year = absolute_month // 12
     month = absolute_month % 12 + 1
+
+    return year, month
+
+
+def start_month_date(start_date, project_month):
+    year, month = month_coordinates(
+        start_date,
+        project_month,
+    )
+
+    return date(year, month, 1)
+
+
+def delivery_month_date(start_date, project_month):
+    year, month = month_coordinates(
+        start_date,
+        project_month,
+    )
 
     last_day = calendar.monthrange(year, month)[1]
 
@@ -106,7 +113,10 @@ def validate_project_dates(config):
             "project.start_date must be the first day of a month."
         )
 
-    expected_end = delivery_date(start_date, duration)
+    expected_end = delivery_month_date(
+        start_date,
+        duration,
+    )
 
     if expected_end != end_date:
         raise ValueError(
@@ -124,7 +134,9 @@ query(
   $projectNumber: Int!,
   $after: String,
   $itemKindField: String!,
+  $startMonthField: String!,
   $deliveryMonthField: String!,
+  $plannedStartField: String!,
   $plannedTargetField: String!
 ) {
   organization(login: $organization) {
@@ -175,9 +187,19 @@ query(
             }
           }
 
-          itemKindValue: fieldValueByName(name: $itemKindField) {
+          itemKindValue: fieldValueByName(
+            name: $itemKindField
+          ) {
             ... on ProjectV2ItemFieldSingleSelectValue {
               name
+            }
+          }
+
+          startMonthValue: fieldValueByName(
+            name: $startMonthField
+          ) {
+            ... on ProjectV2ItemFieldNumberValue {
+              number
             }
           }
 
@@ -186,6 +208,14 @@ query(
           ) {
             ... on ProjectV2ItemFieldNumberValue {
               number
+            }
+          }
+
+          plannedStartValue: fieldValueByName(
+            name: $plannedStartField
+          ) {
+            ... on ProjectV2ItemFieldDateValue {
+              date
             }
           }
 
@@ -234,17 +264,34 @@ mutation(
 """
 
 
+CLEAR_FIELD_MUTATION = """
+mutation(
+  $projectId: ID!,
+  $itemId: ID!,
+  $fieldId: ID!
+) {
+  clearProjectV2ItemFieldValue(
+    input: {
+      projectId: $projectId
+      itemId: $itemId
+      fieldId: $fieldId
+    }
+  ) {
+    projectV2Item {
+      id
+    }
+  }
+}
+"""
+
+
 def get_project(config):
     github = config["github"]
-
-    organization = github["organization"]
-    project_number = int(github["project_number"])
-
     fields_config = github["fields"]
 
     after = None
 
-    result_project = {
+    result = {
         "id": None,
         "title": None,
         "fields": {},
@@ -255,44 +302,58 @@ def get_project(config):
         data = graphql(
             PROJECT_QUERY,
             {
-                "organization": organization,
-                "projectNumber": project_number,
+                "organization": github["organization"],
+                "projectNumber": int(
+                    github["project_number"]
+                ),
                 "after": after,
-                "itemKindField": fields_config["item_kind"],
-                "deliveryMonthField": fields_config["delivery_month"],
-                "plannedTargetField": fields_config["planned_target"],
+                "itemKindField": fields_config[
+                    "item_kind"
+                ],
+                "startMonthField": fields_config[
+                    "start_month"
+                ],
+                "deliveryMonthField": fields_config[
+                    "delivery_month"
+                ],
+                "plannedStartField": fields_config[
+                    "planned_start"
+                ],
+                "plannedTargetField": fields_config[
+                    "planned_target"
+                ],
             },
         )
 
-        organization_data = data.get("organization")
+        organization = data.get("organization")
 
-        if organization_data is None:
+        if organization is None:
             raise RuntimeError(
-                f"Cannot access organization '{organization}'."
+                "Cannot access organization."
             )
 
-        project = organization_data.get("projectV2")
+        project = organization.get("projectV2")
 
         if project is None:
             raise RuntimeError(
-                f"Cannot access Project #{project_number}."
+                "Cannot access configured GitHub Project."
             )
 
-        if result_project["id"] is None:
-            result_project["id"] = project["id"]
-            result_project["title"] = project["title"]
+        if result["id"] is None:
+            result["id"] = project["id"]
+            result["title"] = project["title"]
 
             for field in project["fields"]["nodes"]:
                 field_id = field.get("id")
                 field_name = field.get("name")
 
                 if field_id and field_name:
-                    result_project["fields"][field_name] = {
+                    result["fields"][field_name] = {
                         "id": field_id,
                         "type": field["__typename"],
                     }
 
-        result_project["items"].extend(
+        result["items"].extend(
             project["items"]["nodes"]
         )
 
@@ -303,11 +364,33 @@ def get_project(config):
 
         after = page_info["endCursor"]
 
-    return result_project
+    return result
+
+
+def optional_integer_field(data, field_name):
+    if not data:
+        return None
+
+    value = data.get("number")
+
+    if value is None:
+        return None
+
+    number = float(value)
+
+    if not number.is_integer():
+        raise RuntimeError(
+            f"{field_name} must be an integer, "
+            f"received {value}."
+        )
+
+    return int(number)
 
 
 def get_products(project, config, duration):
-    required_kind = config["sync"]["product_item_kind"]
+    required_kind = config["sync"][
+        "product_item_kind"
+    ]
 
     products = {}
 
@@ -317,98 +400,108 @@ def get_products(project, config, duration):
         if not content:
             continue
 
-        item_kind_data = item.get("itemKindValue")
-        item_kind = (
-            item_kind_data.get("name")
-            if item_kind_data
+        kind_data = item.get("itemKindValue")
+        kind = (
+            kind_data.get("name")
+            if kind_data
             else None
         )
 
-        if item_kind != required_kind:
+        if kind != required_kind:
             continue
 
         title = content.get("title") or ""
-
         match = PRODUCT_CODE_RE.match(title)
 
         if not match:
             raise RuntimeError(
-                "A Project item marked as Product does not begin "
-                f"with a CxPx code: '{title}'"
+                "An item marked as Product does not "
+                f"start with a CxPx code: {title}"
             )
 
         code = match.group(1)
 
-        if code in products:
-            raise RuntimeError(
-                f"Duplicate product code found: {code}"
-            )
-
-        delivery_data = item.get("deliveryMonthValue")
-
-        if not delivery_data:
-            raise RuntimeError(
-                f"{code} has no Delivery month."
-            )
-
-        raw_month = delivery_data.get("number")
-
-        if raw_month is None:
-            raise RuntimeError(
-                f"{code} has no Delivery month."
-            )
-
-        month_float = float(raw_month)
-
-        if not month_float.is_integer():
-            raise RuntimeError(
-                f"{code} has a non-integer Delivery month: "
-                f"{raw_month}"
-            )
-
-        month = int(month_float)
-
-        if month < 1 or month > duration:
-            raise RuntimeError(
-                f"{code} has Delivery month {month}, "
-                f"outside the project duration 1-{duration}."
-            )
-
-        current_target_data = item.get(
-            "plannedTargetValue"
+        start_month = optional_integer_field(
+            item.get("startMonthValue"),
+            f"{code} Start month",
         )
 
-        current_target = (
-            current_target_data.get("date")
-            if current_target_data
-            else None
+        delivery_month = optional_integer_field(
+            item.get("deliveryMonthValue"),
+            f"{code} Delivery month",
+        )
+
+        if delivery_month is None:
+            raise RuntimeError(
+                f"{code} has no Delivery month."
+            )
+
+        if not 1 <= delivery_month <= duration:
+            raise RuntimeError(
+                f"{code} Delivery month "
+                f"{delivery_month} is outside "
+                f"1-{duration}."
+            )
+
+        if start_month is not None:
+            if not 1 <= start_month <= duration:
+                raise RuntimeError(
+                    f"{code} Start month "
+                    f"{start_month} is outside "
+                    f"1-{duration}."
+                )
+
+            if start_month > delivery_month:
+                raise RuntimeError(
+                    f"{code} Start month "
+                    f"({start_month}) cannot be later "
+                    f"than Delivery month "
+                    f"({delivery_month})."
+                )
+
+        planned_start_data = item.get(
+            "plannedStartValue"
+        )
+
+        planned_target_data = item.get(
+            "plannedTargetValue"
         )
 
         products[code] = {
             "item_id": item["id"],
             "title": title,
-            "delivery_month": month,
-            "current_target": current_target,
+            "start_month": start_month,
+            "delivery_month": delivery_month,
+            "current_start": (
+                planned_start_data.get("date")
+                if planned_start_data
+                else None
+            ),
+            "current_target": (
+                planned_target_data.get("date")
+                if planned_target_data
+                else None
+            ),
         }
 
-    expected_count = int(
+    expected = int(
         config["sync"]["expected_product_count"]
     )
 
-    if len(products) != expected_count:
+    if len(products) != expected:
         raise RuntimeError(
-            f"Expected {expected_count} products, "
+            f"Expected {expected} products, "
             f"but found {len(products)}."
         )
 
     return products
 
 
-def update_target_date(
+def update_date(
     project_id,
     item_id,
     field_id,
-    target_date,
+    value,
 ):
     graphql(
         UPDATE_DATE_MUTATION,
@@ -416,16 +509,31 @@ def update_target_date(
             "projectId": project_id,
             "itemId": item_id,
             "fieldId": field_id,
-            "date": target_date,
+            "date": value,
+        },
+    )
+
+
+def clear_field(
+    project_id,
+    item_id,
+    field_id,
+):
+    graphql(
+        CLEAR_FIELD_MUTATION,
+        {
+            "projectId": project_id,
+            "itemId": item_id,
+            "fieldId": field_id,
         },
     )
 
 
 def natural_code_key(code):
-    match = re.fullmatch(r"C(\d+)P(\d+)", code)
-
-    if not match:
-        return (999, 999)
+    match = re.fullmatch(
+        r"C(\d+)P(\d+)",
+        code,
+    )
 
     return (
         int(match.group(1)),
@@ -436,12 +544,10 @@ def natural_code_key(code):
 def main():
     if len(sys.argv) != 2:
         print(
-            "Usage: "
-            "python scripts/sync_roadmap.py "
+            "Usage: python scripts/sync_roadmap.py "
             "project/roadmap.yml",
             file=sys.stderr,
         )
-
         return 2
 
     config = load_config(sys.argv[1])
@@ -452,18 +558,26 @@ def main():
 
     project = get_project(config)
 
-    planned_target_field_name = (
-        config["github"]["fields"]["planned_target"]
+    fields = config["github"]["fields"]
+
+    planned_start_field = project["fields"].get(
+        fields["planned_start"]
     )
 
     planned_target_field = project["fields"].get(
-        planned_target_field_name
+        fields["planned_target"]
     )
+
+    if not planned_start_field:
+        raise RuntimeError(
+            f"Project field "
+            f"'{fields['planned_start']}' not found."
+        )
 
     if not planned_target_field:
         raise RuntimeError(
-            f"Project field '{planned_target_field_name}' "
-            "was not found."
+            f"Project field "
+            f"'{fields['planned_target']}' not found."
         )
 
     products = get_products(
@@ -486,10 +600,8 @@ def main():
     print(f"Start date: {start_date}")
     print(f"Duration: {duration} months")
     print()
-    print("Products read directly from GitHub Project:")
-    print()
 
-    changes = []
+    actions = []
 
     for code in sorted(
         products,
@@ -497,39 +609,70 @@ def main():
     ):
         product = products[code]
 
-        target = delivery_date(
+        target = delivery_month_date(
             start_date,
             product["delivery_month"],
         ).isoformat()
 
-        current = product["current_target"]
+        if product["start_month"] is not None:
+            planned_start = start_month_date(
+                start_date,
+                product["start_month"],
+            ).isoformat()
+        else:
+            planned_start = None
 
-        status = (
-            "OK"
-            if current == target
-            else "UPDATE"
-        )
+        start_status = "OK"
+        target_status = "OK"
 
-        print(
-            f"{code:5} "
-            f"month={product['delivery_month']:2} "
-            f"target={target} "
-            f"current={current or '-':10} "
-            f"{status}"
-        )
-
-        if current != target:
-            changes.append(
+        if planned_start is None:
+            if product["current_start"] is not None:
+                start_status = "CLEAR"
+                actions.append(
+                    {
+                        "type": "clear_start",
+                        "code": code,
+                        "item_id": product["item_id"],
+                    }
+                )
+        elif product["current_start"] != planned_start:
+            start_status = "UPDATE"
+            actions.append(
                 {
+                    "type": "update_start",
                     "code": code,
                     "item_id": product["item_id"],
-                    "target": target,
+                    "date": planned_start,
                 }
             )
 
+        if product["current_target"] != target:
+            target_status = "UPDATE"
+            actions.append(
+                {
+                    "type": "update_target",
+                    "code": code,
+                    "item_id": product["item_id"],
+                    "date": target,
+                }
+            )
+
+        print(
+            f"{code:5} "
+            f"start_month="
+            f"{str(product['start_month'] or '-'):>2} "
+            f"planned_start="
+            f"{str(planned_start or '-'):10} "
+            f"[{start_status}]  "
+            f"delivery_month="
+            f"{product['delivery_month']:2} "
+            f"planned_target={target} "
+            f"[{target_status}]"
+        )
+
     print()
     print(
-        f"{len(changes)} product(s) require an update."
+        f"{len(actions)} field change(s) required."
     )
 
     if dry_run:
@@ -538,31 +681,53 @@ def main():
         )
         return 0
 
-    if not changes:
+    if not actions:
         print("Nothing to update.")
         return 0
 
     print()
-    print("Updating Planned target...")
 
-    for change in changes:
-        update_target_date(
-            project["id"],
-            change["item_id"],
-            planned_target_field["id"],
-            change["target"],
-        )
+    for action in actions:
+        if action["type"] == "update_start":
+            update_date(
+                project["id"],
+                action["item_id"],
+                planned_start_field["id"],
+                action["date"],
+            )
 
-        print(
-            f"Updated {change['code']} "
-            f"→ {change['target']}"
-        )
+            print(
+                f"Updated {action['code']} "
+                f"Planned start → {action['date']}"
+            )
+
+        elif action["type"] == "clear_start":
+            clear_field(
+                project["id"],
+                action["item_id"],
+                planned_start_field["id"],
+            )
+
+            print(
+                f"Cleared {action['code']} "
+                "Planned start"
+            )
+
+        elif action["type"] == "update_target":
+            update_date(
+                project["id"],
+                action["item_id"],
+                planned_target_field["id"],
+                action["date"],
+            )
+
+            print(
+                f"Updated {action['code']} "
+                f"Planned target → {action['date']}"
+            )
 
     print()
-    print(
-        f"Successfully updated "
-        f"{len(changes)} product(s)."
-    )
+    print("Roadmap synchronization completed.")
 
     return 0
 
