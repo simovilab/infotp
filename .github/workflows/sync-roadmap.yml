@@ -26,6 +26,9 @@ on:
         default: true
         type: boolean
 
+  schedule:
+    - cron: "17 * * * *"
+
 concurrency:
   group: infotp-roadmap-sync-${{ github.ref }}
   cancel-in-progress: true
