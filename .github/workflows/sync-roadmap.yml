@@ -58,8 +58,16 @@ jobs:
         run: |
           if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
             echo "dry_run=${{ inputs.dry_run }}" >> "$GITHUB_OUTPUT"
-          elif [[ "${GITHUB_REF}" == "refs/heads/main" && "${GITHUB_EVENT_NAME}" == "push" ]]; then
+
+          elif [[ "${GITHUB_EVENT_NAME}" == "pull_request" ]]; then
+            echo "dry_run=true" >> "$GITHUB_OUTPUT"
+
+          elif [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
             echo "dry_run=false" >> "$GITHUB_OUTPUT"
+
+          elif [[ "${GITHUB_REF}" == "refs/heads/new/roadmap-automation" ]]; then
+            echo "dry_run=false" >> "$GITHUB_OUTPUT"
+
           else
             echo "dry_run=true" >> "$GITHUB_OUTPUT"
           fi
