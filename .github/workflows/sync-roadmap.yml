@@ -1,0 +1,48 @@
+name: Sync InfoTP Roadmap
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Calculate dates without modifying the Project"
+        required: true
+        default: true
+        type: boolean
+
+  schedule:
+    # Runs every hour at minute 17.
+    - cron: "17 * * * *"
+
+concurrency:
+  group: infotp-roadmap-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-roadmap:
+    name: Synchronize roadmap dates
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install PyYAML
+
+      - name: Sync roadmap
+        env:
+          GH_TOKEN: ${{ secrets.INFOTP_PROJECT_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: |
+          python scripts/sync_roadmap.py project/roadmap.yml
