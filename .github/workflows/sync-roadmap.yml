@@ -1,6 +1,23 @@
 name: Sync InfoTP Roadmap
 
 on:
+  push:
+    branches:
+      - new/roadmap-automation
+      - main
+    paths:
+      - ".github/workflows/sync-roadmap.yml"
+      - "project/roadmap.yml"
+      - "scripts/sync_roadmap.py"
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/sync-roadmap.yml"
+      - "project/roadmap.yml"
+      - "scripts/sync_roadmap.py"
+
   workflow_dispatch:
     inputs:
       dry_run:
@@ -9,18 +26,13 @@ on:
         default: true
         type: boolean
 
-  schedule:
-    # Runs every hour at minute 17.
-    - cron: "17 * * * *"
-
 concurrency:
-  group: infotp-roadmap-sync
-  cancel-in-progress: false
+  group: infotp-roadmap-sync-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   sync-roadmap:
     name: Synchronize roadmap dates
-
     runs-on: ubuntu-latest
 
     permissions:
@@ -40,9 +52,22 @@ jobs:
           python -m pip install --upgrade pip
           pip install PyYAML
 
+      - name: Determine mode
+        id: mode
+        shell: bash
+        run: |
+          if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+            echo "dry_run=${{ inputs.dry_run }}" >> "$GITHUB_OUTPUT"
+          elif [[ "${GITHUB_REF}" == "refs/heads/main" && "${GITHUB_EVENT_NAME}" == "push" ]]; then
+            echo "dry_run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "dry_run=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Sync roadmap
         env:
           GH_TOKEN: ${{ secrets.INFOTP_PROJECT_TOKEN }}
-          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          DRY_RUN: ${{ steps.mode.outputs.dry_run }}
         run: |
+          echo "DRY_RUN=${DRY_RUN}"
           python scripts/sync_roadmap.py project/roadmap.yml
