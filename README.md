@@ -70,8 +70,8 @@ Documentación de la ejecución del proyecto InfoTP.
 | C2P3   | Documentación editor GTFS     | Nuxt UI Docs            |
 | C3P1   | Documentación alertas         | Nuxt UI Docs            |
 | C3P2   | Sistema web de alertas        | Nuxt                    |
-| C4P1   | Datos estructurados           | Django                  |
-| C4P2   | Datos en tiempo real          | Django                  |
+| C4P1   | Datos estructurados           | Django REST Framework   |
+| C4P2   | Datos en tiempo real          | Django Channels         |
 | C4P3   | Consultas semánticas          | MCP, SPARQL, PostgreSQL |
 | C4P4   | Servicios computacionales     | Python, OpenTripPlanner |
 | C4P5   | Documentación APIs            | Nuxt UI Docs            |
