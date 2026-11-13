@@ -1,0 +1,2823 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Información oficial del proyecto del Sistema Nacional de Información del Transporte Público">
+      
+      
+        <meta name="author" content="Laboratorio de Sistemas Inteligentes de Movilidad (SIMOVI)">
+      
+      
+        <link rel="canonical" href="https://docs.sniputpcr.com/proyecto/desarrollo/">
+      
+      
+      
+        <link rel="prev" href="../componentes/C7/">
+      
+      
+        <link rel="next" href="../cronograma/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.1">
+    
+    
+      
+        <title>Desarrollo - InfoTP</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.ebb7f775.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Saltar a contenido
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../.." title="InfoTP" class="md-header__button md-logo" aria-label="InfoTP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navegación</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            InfoTP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Desarrollo
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Buscar</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Buscar">
+  <button type="button" class="md-search__button">
+    Buscar
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Proyecto
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../productos/" class="md-tabs__link">
+          
+  
+  Productos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../informes/" class="md-tabs__link">
+          
+  
+  Informes
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="InfoTP" class="md-nav__button md-logo" aria-label="InfoTP" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    InfoTP
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09"/><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Inicio
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Proyecto
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Proyecto
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../componentes/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-list-checks" viewBox="0 0 24 24"><path d="M13 5h8M13 12h8M13 19h8M3 17l2 2 4-4M3 7l2 2 4-4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Componentes
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Componentes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../componentes/C1/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  C1. Datos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../componentes/C2/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-form" viewBox="0 0 24 24"><path d="M4 14h6M4 2h10"/><rect width="16" height="4" x="4" y="18" rx="1"/><rect width="16" height="4" x="4" y="6" rx="1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  C2. Editor
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../componentes/C3/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  C3. Alertas
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../componentes/C4/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-plug-zap" viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4ZM2 22l3-3M7.5 13.5 10 11M10.5 16.5 13 14M18 3l-4 4h6l-4 4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  C4. Integración
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../componentes/C5/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-app-window" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="M10 4v4M2 8h20M6 4v4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  C5. Sitio web
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../componentes/C6/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-signpost" viewBox="0 0 24 24"><path d="M12 13v8M12 3v3M2.354 10.354a1.207 1.207 0 0 1 0-1.708l2.06-2.06A2 2 0 0 1 5.828 6h12.344a2 2 0 0 1 1.414.586l2.06 2.06a1.207 1.207 0 0 1 0 1.708l-2.06 2.06a2 2 0 0 1-1.414.586H5.828a2 2 0 0 1-1.414-.586z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  C6. Identidad visual
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../componentes/C7/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-newspaper" viewBox="0 0 24 24"><path d="M15 18h-5M18 14h-8M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"/><rect width="8" height="4" x="10" y="6" rx="1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  C7. Comunicación
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Desarrollo
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Desarrollo
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#recursos-humanos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recursos humanos
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Recursos humanos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#descripcion-de-los-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Descripción de los roles
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recursos-informaticos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recursos informáticos
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recursos-complementarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recursos complementarios
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contribucion-propia-de-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contribución propia de recursos
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datos-requeridos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Datos requeridos
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Datos requeridos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#datos-y-confidencialidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Datos y confidencialidad
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#licencias-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Licencias de uso
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguridad-de-la-informacion-y-ciberseguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Seguridad de la información y ciberseguridad
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cronograma/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3M16 2v3"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Cronograma
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../productos/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73zM12 22V12"/><path d="M3.29 7 12 12l8.71-5M7.5 4.27l9 5.15"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Productos
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Productos
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../productos/C1P1/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  C1P1. Documentación
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../productos/C1P2/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-cloud-upload" viewBox="0 0 24 24"><path d="M12 13v8M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 17 4-4 4 4"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  C1P2. Datos GTFS
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../productos/C1P3/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-text" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20M8 11h8M8 7h6"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  C1P3. Gobernanza
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../productos/C2P1/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  C2P1. Base de datos
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../productos/C2P2/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-form" viewBox="0 0 24 24"><path d="M4 14h6M4 2h10"/><rect width="16" height="4" x="4" y="18" rx="1"/><rect width="16" height="4" x="4" y="6" rx="1"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  C2P2. Editor web
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../informes/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8M16 13H8M16 17H8"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Informes
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Informes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../informes/primero/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-battery-low" viewBox="0 0 24 24"><path d="M22 14v-4M6 14v-4"/><rect width="16" height="12" x="2" y="6" rx="2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Primer informe
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../informes/segundo/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-battery-medium" viewBox="0 0 24 24"><path d="M10 14v-4M22 14v-4M6 14v-4"/><rect width="16" height="12" x="2" y="6" rx="2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Segundo informe
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../informes/final/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-battery-full" viewBox="0 0 24 24"><path d="M10 10v4M14 10v4M22 14v-4M6 10v4"/><rect width="16" height="12" x="2" y="6" rx="2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Informe final
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#recursos-humanos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recursos humanos
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Recursos humanos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#descripcion-de-los-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Descripción de los roles
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recursos-informaticos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recursos informáticos
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recursos-complementarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recursos complementarios
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contribucion-propia-de-recursos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Contribución propia de recursos
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#datos-requeridos" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Datos requeridos
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Datos requeridos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#datos-y-confidencialidad" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Datos y confidencialidad
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#licencias-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Licencias de uso
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#seguridad-de-la-informacion-y-ciberseguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Seguridad de la información y ciberseguridad
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navegación" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Inicio
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Proyecto
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="metodologia-de-desarrollo">Metodología de desarrollo<a class="headerlink" href="#metodologia-de-desarrollo" title="Permanent link">&para;</a></h1>
+<p>Este es un proyecto de desarrollo de software, escritura de documentación técnica y operativa y creación de material visual que, por sus características, necesita de los siguientes recursos humanos, informáticos y complementarios, junto con los datos, licencias de uso y medidas de seguridad de la información y ciberseguridad detalladas a continuación.</p>
+<h2 id="recursos-humanos">Recursos humanos<a class="headerlink" href="#recursos-humanos" title="Permanent link">&para;</a></h2>
+<p>La recopilación de datos, el desarrollo de software especializado, la redacción de recomendaciones institucionales, la creación de documentación técnica, el diseño de sistemas de comunicación visual y la creación de la estrategia de relaciones públicas, entre otras actividades vinculadas con los resultados esperados, requieren de la participación de los siguientes perfiles laborales:</p>
+<table>
+<thead>
+<tr>
+<th><strong>Código</strong></th>
+<th><strong>Área técnica</strong></th>
+<th><strong>Jornada</strong></th>
+<th><strong>Meses</strong></th>
+<th><strong>Perfil</strong></th>
+<th><strong>Componentes</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RH1</strong></td>
+<td>Sistemas inteligentes de transporte público (coordinador)</td>
+<td>&frac12;</td>
+<td>14</td>
+<td>Profesor UCR</td>
+<td>C1, C2, C3, C4, C5, C6, C7</td>
+</tr>
+<tr>
+<td><strong>RH2</strong></td>
+<td>Ingeniería de transporte y estadística espacial</td>
+<td>1/32</td>
+<td>14</td>
+<td>Profesor UCR</td>
+<td>C1, C2, C3, C4, C5</td>
+</tr>
+<tr>
+<td><strong>RH3</strong></td>
+<td>Análisis de datos e inteligencia artificial</td>
+<td>1/32</td>
+<td>14</td>
+<td>Profesor UCR</td>
+<td>C1, C2, C3, C4, C5</td>
+</tr>
+<tr>
+<td><strong>RH4</strong></td>
+<td>Diseño de servicios y comunicación visual</td>
+<td>&#8539;</td>
+<td>13</td>
+<td>Profesor UCR</td>
+<td>C6, C7</td>
+</tr>
+<tr>
+<td><strong>RH5</strong></td>
+<td>Desarrollo informático</td>
+<td>1</td>
+<td>13</td>
+<td>Profesional junior</td>
+<td>C1, C2, C3, C4, C5, C6</td>
+</tr>
+<tr>
+<td><strong>RH6</strong></td>
+<td>Desarrollo informático</td>
+<td>1</td>
+<td>12</td>
+<td>Profesional junior</td>
+<td>C1, C2, C3, C4, C5</td>
+</tr>
+<tr>
+<td><strong>RH7</strong></td>
+<td>Desarrollo informático</td>
+<td>1</td>
+<td>11</td>
+<td>Profesional junior</td>
+<td>C1, C2, C3, C4</td>
+</tr>
+<tr>
+<td><strong>RH8</strong></td>
+<td>Comunicación / RRPP</td>
+<td>3/32</td>
+<td>12</td>
+<td>Profesional junior</td>
+<td>C6, C7</td>
+</tr>
+<tr>
+<td><strong>RH9</strong></td>
+<td>Ingeniería eléctrica</td>
+<td>&frac14;</td>
+<td>8</td>
+<td>Estudiante asistente</td>
+<td>C1, C2, C3, C4, C5</td>
+</tr>
+<tr>
+<td><strong>RH10</strong></td>
+<td>Diseño gráfico</td>
+<td>&frac14;</td>
+<td>8</td>
+<td>Estudiante asistente</td>
+<td>C6</td>
+</tr>
+<tr>
+<td><strong>RH11</strong></td>
+<td>Derecho</td>
+<td>&#8539;</td>
+<td>4</td>
+<td>Estudiante asistente</td>
+<td>C1</td>
+</tr>
+<tr>
+<td><strong>RH12</strong></td>
+<td>Comunicación colectiva</td>
+<td>&#8539;</td>
+<td>4</td>
+<td>Estudiante asistente</td>
+<td>C7</td>
+</tr>
+</tbody>
+</table>
+<p>La organización del equipo está descrita en el diagrama a continuación.</p>
+<h3 id="descripcion-de-los-roles">Descripción de los roles<a class="headerlink" href="#descripcion-de-los-roles" title="Permanent link">&para;</a></h3>
+<p>La persona coordinadora (<strong>RH1</strong>) actúa como responsable administrativo y como desarrollador principal de software, así como supervisor de todas las actividades y productos del proyecto. Es un profesional <em>senior</em> especialista en sistemas inteligentes de transporte público, conocedor de la realidad y los actores del sector en Costa Rica y la situación en Latinoamérica.</p>
+<p>Las personas de las áreas de transporte público (<strong>RH2</strong>) y análisis de datos (<strong>RH3</strong>) son especialistas <em>senior</em> del tema en Costa Rica con amplia experiencia y conocimiento de su área, quienes aportarán criterios técnicos para la toma de decisiones de diseño.</p>
+<p>La persona especialista en diseño de servicios y diseño gráfico (<strong>RH4</strong>) es un profesional <em>senior</em> que orientará las decisiones de diseño con criterios de accesibilidad, experiencia del usuario y perspectiva de género, al mismo tiempo que guiará la ejecución de los productos de diseño gráfico. Junto con esta persona trabajará un asistente de diseño gráfico (<strong>RH10</strong>), que facilitará la creación de material audiovisual a gran escala para diversos medios impresos y digitales.</p>
+<p>Los desarrolladores (<strong>RH5</strong>, <strong>RH6</strong>, <strong>RH7</strong>) son profesionales <em>junior</em> con bases en programación y desarrollo web (backend / frontend) que participarán de la creación de las interfaces, bases de datos, documentación técnica y otras actividades y resultados similares. Junto a los desarrolladores estará una persona asistente en ingeniería eléctrica (<strong>RH9</strong>), que participará en la generación de documentación técnica vinculada con, por ejemplo, GTFS o las interfaces de programación de aplicaciones (API).</p>
+<p>La persona especialista en comunicación con especialización en relaciones públicas (<strong>RH8</strong>) es un profesional <em>junior</em> capacitado para orientar la formulación e implementación de la estrategia de comunicación del proyecto. Junto con esta persona estará un asistente de comunicación colectiva (<strong>RH12</strong>), que trabajará en la investigación y creación de material multimedia, entre otros.</p>
+<p>La persona asistente en derecho (<strong>RH11</strong>) será la encargada de hacer una investigación exhaustiva de la normativa vigente en Costa Rica y de participar en el planteamiento de un nuevo marco regulatorio para el sistema de información propuesto.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Actividad</strong></th>
+<th><strong>RH1</strong></th>
+<th><strong>RH2</strong></th>
+<th><strong>RH3</strong></th>
+<th><strong>RH4</strong></th>
+<th><strong>RH5</strong></th>
+<th><strong>RH6</strong></th>
+<th><strong>RH7</strong></th>
+<th><strong>RH8</strong></th>
+<th><strong>RH9</strong></th>
+<th><strong>RH10</strong></th>
+<th><strong>RH11</strong></th>
+<th><strong>RH12</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C1A1</strong></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C1A2</strong></td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C1A3</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C1A4</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C1A5</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C1A6</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C1A7</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C1A8</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C1A9</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C1A10</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C1A11</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C1A12</strong></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td>•</td>
+<td></td>
+<td>•</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C2A1</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C2A2</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C2A3</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C2A4</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C2A5</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C2A6</strong></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C3A1</strong></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C3A2</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C3A3</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C3A4</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C4A1</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C4A2</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C4A3</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C4A4</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C4A5</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C4A6</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C4A7</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C4A8</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C5A1</strong></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td>•</td>
+</tr>
+<tr>
+<td><strong>C5A2</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C5A3</strong></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C5A4</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C5A5</strong></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td>•</td>
+</tr>
+<tr>
+<td><strong>C5A6</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C6A1</strong></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C6A2</strong></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C6A3</strong></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C6A4</strong></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C6A5</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C6A6</strong></td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C6A7</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C6A8</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td>•</td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>C7A1</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+</tr>
+<tr>
+<td><strong>C7A2</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+</tr>
+<tr>
+<td><strong>C7A3</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+</tr>
+<tr>
+<td><strong>C7A4</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td>•</td>
+<td></td>
+<td>•</td>
+</tr>
+<tr>
+<td><strong>C7A5</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+</tr>
+<tr>
+<td><strong>C7A6</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+</tr>
+<tr>
+<td><strong>C7A7</strong></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+<td></td>
+<td></td>
+<td></td>
+<td>•</td>
+</tr>
+<tr>
+<td><strong>Horas</strong></td>
+<td><strong>1387</strong></td>
+<td><strong>82</strong></td>
+<td><strong>82</strong></td>
+<td><strong>282</strong></td>
+<td><strong>2254</strong></td>
+<td><strong>2079</strong></td>
+<td><strong>1906</strong></td>
+<td><strong>212</strong></td>
+<td><strong>346</strong></td>
+<td><strong>346</strong></td>
+<td><strong>87</strong></td>
+<td><strong>87</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="recursos-informaticos">Recursos informáticos<a class="headerlink" href="#recursos-informaticos" title="Permanent link">&para;</a></h2>
+<p>Para el proyecto son necesarias las siguientes herramientas:</p>
+<table>
+<thead>
+<tr>
+<th>Ítem</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Equipo computacional y espacio físico</strong></td>
+<td>Las personas involucradas utilizarán computadoras institucionales sin requerimientos técnicos específicos y trabajarán en modalidad híbrida de teletrabajo y espacios físicos de la universidad.</td>
+</tr>
+<tr>
+<td><strong>Alojamiento de código y materiales</strong></td>
+<td>El código y los materiales visuales desarrollados estarán alojados en un repositorio en la nube propiedad de SIMOVI y no tienen ningún costo asociado.</td>
+</tr>
+<tr>
+<td><strong>Almacenamiento de datos del sistema</strong></td>
+<td>Los datos son almacenados en servidores de la Universidad de Costa Rica. El costo de este rubro es asignado como contrapartida con un valor indicado en el presupuesto del proyecto.</td>
+</tr>
+<tr>
+<td><strong>Servidores de prueba</strong></td>
+<td>Igual que para el almacenamiento de datos, para las pruebas de validación de los sistemas el equipo de desarrollo utilizará la infraestructura digital de la Universidad de Costa Rica que está a disposición de SIMOVI, incluyendo servidores virtuales privados (VPS) de capacidades apropiadas.</td>
+</tr>
+<tr>
+<td><strong>Monitoreo de desempeño y seguridad</strong></td>
+<td>Para el monitoreo de desempeño y seguridad será utilizado software especializado y estándar en la industria que no requiere compra de licencias y por tanto no tiene costos asociados.</td>
+</tr>
+<tr>
+<td><strong>Equipos electrónicos para pruebas</strong></td>
+<td>El proyecto no incluye recolección de datos en tiempo real, y por tanto no es necesario el uso de equipos especiales como GPS o similares.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="recursos-complementarios">Recursos complementarios<a class="headerlink" href="#recursos-complementarios" title="Permanent link">&para;</a></h2>
+<p>En el presupuesto del proyecto fueron incluidos los siguientes rubros adicionales.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Partida</strong></th>
+<th><strong>Descripción</strong></th>
+<th><strong>Justificación</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Servicios externos</td>
+<td>Alimentación para reuniones de trabajo</td>
+<td>Las actividades C1A1, C2A6, C5A5, C6A7 y C7A1 incluyen sesiones de trabajo y capacitaciones con las instituciones públicas responsables y con grupos de usuarios del servicio para fomentar el diseño participativo en el proyecto y la validación de propuestas.</td>
+</tr>
+<tr>
+<td>6. Otros costos</td>
+<td>Impresión y materiales para fabricación de prototipos de diseño</td>
+<td>Los resultados esperados C5P1, C6P2, C6P3 y C7P1 requieren prototipos para diseño y evaluación de parte de los usuarios, una etapa central para fomentar el diseño participativo en el proyecto y la validación de propuestas.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contribucion-propia-de-recursos">Contribución propia de recursos<a class="headerlink" href="#contribucion-propia-de-recursos" title="Permanent link">&para;</a></h2>
+<p>El financiamiento proporcional de parte de la Fundación de la Universidad de Costa Rica para la Investigación (FundaciónUCR) indicado en el presupuesto corresponde a los siguientes rubros:</p>
+<ul>
+<li>El uso de servidores institucionales en la nube durante la ejecución del proyecto. Este es un servicio provisto por el Centro de Informática de la Universidad de Costa Rica a solicitud de SIMOVI y FundaciónUCR.</li>
+<li>El uso de computadoras y espacios físicos de la universidad. Esto incluye computadoras y espacios físicos como aulas, salas de reuniones o auditorios en los edificios de la Escuela de Ingeniería Eléctrica y la Facultad de Ingeniería.</li>
+</ul>
+<p>Este es un proyecto intensivo en trabajo digital técnico y creativo que, por su naturaleza y alcances, no tiene necesidad de materias primas u otros gastos comunes. Esta es la razón por la cual la mayor parte del presupuesto es en los rubros vinculados con personal y asistencias, mientras que los principales costos asociados con desarrollo de software, como alojamiento virtual, licencias de software, compra de equipos computacionales y alquiler de espacios, son solventados con la contribución propia de la Universidad de Costa Rica.</p>
+<h2 id="datos-requeridos">Datos requeridos<a class="headerlink" href="#datos-requeridos" title="Permanent link">&para;</a></h2>
+<p>La recopilación de la información para crear los conjuntos de datos GTFS requiere de, al menos, el acceso a los recursos institucionales de la tabla siguiente.</p>
+<p>La recopilación corre por cuenta del equipo desarrollador con la colaboración de las instituciones responsables. Es importante notar que no es necesaria la recolección de datos en campo, inclusive cuando GTFS incluye datos geoespaciales como la ubicación de las paradas o las trayectorias de las rutas.</p>
+<p>El Consejo de Transporte Público la Autoridad Reguladora de los Servicios Públicos ya disponen de la información geoespacial y documental necesaria y son las entidades encargadas de actualizar esos datos en sus sistemas internos.</p>
+<table>
+<thead>
+<tr>
+<th><strong>Institución</strong></th>
+<th><strong>Descripción</strong></th>
+<th><strong>Formato</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CTP</td>
+<td>Base de datos administrativa con información básica de las empresas concesionarias: nombre, rutas asociadas, correo electrónico y teléfono.</td>
+<td>Copia de la base de datos (SQL) o exportación en archivo tipo Excel.</td>
+</tr>
+<tr>
+<td>CTP</td>
+<td>Base de datos geoespacial con las paradas (incluyendo nombre y coordenadas) y recorridos o trayectorias.</td>
+<td>Copia de la base de datos en un archivo tipo SQL que permita la réplica de la base de datos.</td>
+</tr>
+<tr>
+<td>CTP</td>
+<td>Documentos que especifiquen la operación del servicio, incluyendo: horarios, paradas, rutas (recorridos o ramales), días de operación</td>
+<td>Documentos PDF, Word o cualquier otro formato digital.</td>
+</tr>
+<tr>
+<td>ARESEP</td>
+<td>Todas las tarifas asociadas con las rutas.</td>
+<td>Exportación en archivo tipo Excel.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="datos-y-confidencialidad">Datos y confidencialidad<a class="headerlink" href="#datos-y-confidencialidad" title="Permanent link">&para;</a></h3>
+<ul>
+<li>La Universidad de Costa Rica asume completamente la gestión, resguardo y confidencialidad de los datos solicitados a las instituciones públicas para la ejecución del proyecto.</li>
+<li>No es necesaria la recopilación de ningún dato de información personal identificable.</li>
+<li>No hay costos asociados con la recopilación de datos.</li>
+</ul>
+<h2 id="licencias-de-uso">Licencias de uso<a class="headerlink" href="#licencias-de-uso" title="Permanent link">&para;</a></h2>
+<p>Alineado con los propósitos del proyecto, el software y la documentación de las herramientas tecnológicas tienen una política de código abierto con licencias permisivas. Esto quiere decir que el código puede ser reproducido, modificado y reutilizado sin restricciones adicionales.</p>
+<p>Por su parte, los datos publicados del servicio de transporte público serán abiertos y de dominio público, sin restricciones de acceso y uso, según el espíritu del proyecto. GTFS no publica información personal ni empresarial (excepto la información de contacto de servicio al cliente) y por tanto no son necesarios pasos adicionales de solicitud de permisos de uso de los datos.</p>
+<h2 id="seguridad-de-la-informacion-y-ciberseguridad">Seguridad de la información y ciberseguridad<a class="headerlink" href="#seguridad-de-la-informacion-y-ciberseguridad" title="Permanent link">&para;</a></h2>
+<p>El proyecto sigue los siguientes mecanismos de desarrollo seguro de software para salvaguardar la información recopilada y para evitar ataques cibernéticos.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Área</strong></th>
+<th><strong>Descripción</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CS1</strong></td>
+<td>Servidores</td>
+<td>Durante el período de desarrollo, el sistema estará alojado en los servidores de la Universidad de Costa Rica, los cuales cuentan con seguridad de alto nivel y atención 24/7 a ataques.</td>
+</tr>
+<tr>
+<td><strong>CS2</strong></td>
+<td>Código fuente</td>
+<td>El código fuente no incluye ninguna información personal, institucional o empresarial sensible y será almacenado plataformas que implementan medidas robustas de seguridad, estándar en la industria.</td>
+</tr>
+<tr>
+<td><strong>CS3</strong></td>
+<td>Bases de datos</td>
+<td>Las bases de datos tendrán control de acceso mediante autenticación con credenciales seguras y políticas de contraseñas robustas. Las bases de datos tendrán además políticas de respaldo periódico para evitar pérdidas de información.</td>
+</tr>
+<tr>
+<td><strong>CS4</strong></td>
+<td>Cifrado</td>
+<td>Todo el tráfico de las comunicaciones hacia o desde el sistema será cifrado mediante protocolos HTTPS/TLS y otros similares.</td>
+</tr>
+<tr>
+<td><strong>CS5</strong></td>
+<td>Autenticación y autorización</td>
+<td>La autenticación y autorización tendrán mecanismos con expiración y renovación controlada para el acceso de personas o bien de otros sistemas digitales que utilizan el servicio.</td>
+</tr>
+<tr>
+<td><strong>CS6</strong></td>
+<td>Datos de transporte público</td>
+<td>Para el monitoreo de los datos de transporte público habrá registros de actividad para la trazabilidad, auditoría y detección de anomalías en su manipulación.</td>
+</tr>
+<tr>
+<td><strong>CS7</strong></td>
+<td>Desempeño y seguridad</td>
+<td>Para el monitoreo de desempeño y seguridad será utilizado software especializado con sistemas de alertas 24/7 para detección de ciberataques o problemas de funcionamiento.</td>
+</tr>
+<tr>
+<td><strong>CS8</strong></td>
+<td>Aplicaciones web</td>
+<td>Será implementados mecanismos de validación de entradas en interfaces web para prevenir inyecciones maliciosas (SQL, XSS, CSRF), que son estrategias comunes de ataque.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie" >
+        
+          
+          <a href="../componentes/C7/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: C7. Comunicación">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                C7. Comunicación
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../cronograma/" class="md-footer__link md-footer__link--next" aria-label="Siguiente: Cronograma">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Siguiente
+              </span>
+              <div class="md-ellipsis">
+                Cronograma
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Derechos reservados &copy; 2026 SIMOVI
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiado al portapapeles","clipboard.copy":"Copiar al portapapeles","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 más en esta página","search.result.more.other":"# más en esta página","search.result.none":"No se encontraron documentos","search.result.one":"1 documento encontrado","search.result.other":"# documentos encontrados","search.result.placeholder":"Teclee para comenzar búsqueda","search.result.term.missing":"Falta","select.version":"Seleccionar versión"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.3cb411a8.min.js"></script>
+      
+    
+  </body>
+</html>

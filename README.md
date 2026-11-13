@@ -103,8 +103,8 @@ Documentación de la ejecución del proyecto InfoTP.
 | C3P2   | Sistema web de alertas        | `<dominio>/gtfs/editor/alertas`                   |
 | C4P1   | Datos estructurados           | `api.<dominio>`                                   |
 | C4P2   | Datos en tiempo real          | `api.<dominio>` + [`/ws`, `/sse`, `/realtime`]    |
-| C4P3   | Consultas semánticas          | `mcp.<dominio>`, `api.<dominio>/sparql`           |
-| C4P4   | Servicios computacionales     | `api.<dominio>` + [`/otp`, `/eta`]                |
+| C4P3   | Consultas semánticas          | `mcp.<dominio>`, `sparql.<dominio>`               |
+| C4P4   | Servicios computacionales     | [`otp.`, `ml.`] + `<dominio>`                     |
 | C4P5   | Documentación APIs            | `api.<dominio>/docs`                              |
 | C5P1   | Sitio web oficial             | `<dominio>/`                                      |
 | C5P2   | Gestión de contenidos         | `<dominio>/contenidos`                            |
