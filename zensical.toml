@@ -26,13 +26,23 @@ nav = [
     { "Desarrollo" = "proyecto/desarrollo.md" },
     { "Cronograma" = "proyecto/cronograma.md" },
   ] },
+  { "Desarrollo" = [
+    { "Desarrollo" = "desarrollo/index.md" },
+    { "Necesidades de información" = "desarrollo/necesidades-informacion.md" },
+    { "Sitio web" = "desarrollo/web.md" },
+    { "Dominio URL" = "desarrollo/dominio.md" },
+    { "Símbolo" = "desarrollo/simbolo.md" },
+    { "Nomenclatura" = "desarrollo/nomenclatura.md" },
+    { "Redes sociales" = "desarrollo/redes-sociales.md" }
+  ] },
   { "Productos" = [
     { "Productos" = "productos/index.md" },
     { "C1P1. Documentación" = "productos/C1P1.md" },
     { "C1P2. Datos GTFS" = "productos/C1P2.md" },
     { "C1P3. Gobernanza" = "productos/C1P3.md" },
     { "C2P1. Base de datos" = "productos/C2P1.md" },
-    { "C2P2. Editor web" = "productos/C2P2.md" }
+    { "C2P2. Editor web" = "productos/C2P2.md" },
+    { "C6P1. Nomenclatura" = "productos/C6P1.md" }
   ] },
   { "Informes" = [
     { "Índice" = "informes/index.md" },
