@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import ProsePre from '~/components/content/ProsePre.vue'
+import { contentToComark } from '~/utils/content-to-comark'
+
 definePageMeta({
   layout: 'docs'
 })
@@ -12,6 +15,8 @@ if (!page.value) {
 }
 
 const { data: surround } = await useAsyncData(() => `surround-${path.value}`, () => queryCollectionItemSurroundings('docs', path.value))
+const document = computed(() => page.value?.body ? contentToComark(page.value.body) : undefined)
+const components = { ProsePre }
 
 useSeoMeta({
   title: () => page.value?.title,
@@ -33,7 +38,13 @@ defineOgImage('Docs', {
       :title="page.title"
     />
     <UPageBody>
-      <ContentRenderer :value="page" />
+      <MarkdownDocument
+        v-if="document"
+        :value="document"
+        :data="{ ...page }"
+        :components="components"
+        :data-content-id="page.id"
+      />
       <USeparator v-if="surround?.some(Boolean)" />
       <UContentSurround :surround="surround" />
     </UPageBody>

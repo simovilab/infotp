@@ -1,39 +1,47 @@
 <script setup lang="ts">
+import type { Mounted } from 'pele'
+
 const props = defineProps<{ code: string }>()
-const colorMode = useColorMode()
-const id = `mermaid-${useId().replace(/:/g, '')}`
-const svg = ref('')
+const container = ref<HTMLElement>()
+const ready = ref(false)
 const error = shallowRef<Error>()
-let renderCount = 0
 
-watch([() => props.code, () => colorMode.value], async ([code, mode], _, onCleanup) => {
-  let cancelled = false
-  onCleanup(() => {
-    cancelled = true
-  })
-  svg.value = ''
-  error.value = undefined
-
-  try {
-    const { default: mermaid } = await import('mermaid')
-    if (cancelled) return
-
-    mermaid.initialize({
-      startOnLoad: false,
-      securityLevel: 'strict',
-      suppressErrorRendering: true,
-      theme: mode === 'dark' ? 'dark' : 'default'
+onMounted(() => {
+  watch(() => props.code, async (code, _, onCleanup) => {
+    let cancelled = false
+    let diagram: Mounted | undefined
+    onCleanup(() => {
+      cancelled = true
+      diagram?.destroy()
     })
-    const result = await mermaid.render(`${id}-${++renderCount}`, code)
-    if (!cancelled) svg.value = result.svg
-  } catch (cause) {
-    if (cancelled) return
+    ready.value = false
+    error.value = undefined
 
-    error.value = cause instanceof Error ? cause : new Error(String(cause))
-    console.error('Mermaid rendering failed:', cause)
-  }
-}, {
-  immediate: true
+    const reportError = (cause: unknown) => {
+      if (cancelled) return
+
+      error.value = cause instanceof Error ? cause : new Error(String(cause))
+      console.error('Mermaid rendering failed:', cause)
+    }
+
+    try {
+      await nextTick()
+      const { mount } = await import('pele')
+      if (cancelled) return
+      if (!container.value) throw new Error('Mermaid diagram container is unavailable')
+
+      container.value.replaceChildren()
+      diagram = mount(container.value, code, {
+        zoom: false,
+        onRender: () => {
+          if (!cancelled) ready.value = true
+        },
+        onError: reportError
+      })
+    } catch (cause) {
+      reportError(cause)
+    }
+  }, { immediate: true })
 })
 </script>
 
@@ -44,14 +52,26 @@ watch([() => props.code, () => colorMode.value], async ([code, mode], _, onClean
     title="No se pudo mostrar el diagrama"
     :description="error.message"
   />
-  <!-- eslint-disable vue/no-v-html -- Mermaid sanitizes SVG in strict security mode. -->
   <div
-    v-else-if="svg"
+    v-show="!error"
+    ref="container"
     role="img"
     aria-label="Diagrama Mermaid"
+    data-mermaid-diagram
     class="overflow-x-auto"
-    v-html="svg"
   />
-  <!-- eslint-enable vue/no-v-html -->
-  <pre v-else>{{ code }}</pre>
+  <pre v-if="!ready && !error">{{ code }}</pre>
 </template>
+
+<style scoped>
+[data-mermaid-diagram] {
+  --pele-bg: var(--ui-bg);
+  --pele-fg: var(--ui-text);
+  --pele-muted: var(--ui-text-muted);
+  --pele-line: var(--ui-text);
+  --pele-surface: var(--ui-bg-elevated);
+  --pele-surface-alt: var(--ui-bg-accented);
+  --pele-border: var(--ui-border-accented);
+  --pele-accent: var(--ui-primary);
+}
+</style>

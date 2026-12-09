@@ -5,8 +5,14 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxt/ui',
     '@nuxt/content',
+    '@comark/vue/nuxt',
     'nuxt-og-image',
     'nuxt-studio'
+  ],
+
+  components: [
+    { path: '~/components/content', pathPrefix: false, global: true },
+    '~/components'
   ],
 
   devtools: {

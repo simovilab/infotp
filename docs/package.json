@@ -9,21 +9,22 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "typecheck": "nuxt typecheck",
-    "generate": "nuxt generate"
+    "generate": "nuxt generate",
+    "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
+    "@comark/vue": "^0.10.0",
     "@iconify-json/lucide": "^1.2.164",
     "@iconify-json/simple-icons": "^1.2.105",
     "@iconify-json/vscode-icons": "^1.2.104",
     "@nuxt/content": "^3.17.0",
     "@nuxt/image": "^2.2.1",
     "@nuxt/ui": "^4.13.1",
-    "@nuxtjs/mdc": "^0.23.4",
     "@takumi-rs/core": "^2.22.1",
-    "mermaid": "^12.4.1",
     "nuxt": "^4.7.1",
     "nuxt-og-image": "^7.3.1",
     "nuxt-studio": "^1.8.2",
+    "pele": "^1.13.0",
     "tailwindcss": "^4.3.5",
     "ufo": "^1.6.4",
     "zod": "^4.6.7"

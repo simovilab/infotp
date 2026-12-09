@@ -33,7 +33,7 @@ es `simovilab/tpcr`, que es público.
    en su valor automático: no lo cambie a `.output/public`.
 4. Configure **Production Branch** como `docs`. Los comandos de instalación
    y compilación están en `docs/vercel.json`; la compilación ejecuta ESLint,
-   TypeScript y `nuxt build` antes de publicar.
+   TypeScript, las pruebas y `nuxt build` antes de publicar.
 5. Active **Automatically expose System Environment Variables**. Los comandos
    de Vercel ejecutan explícitamente pnpm 12.26.0 mediante `npx`, sin depender
    de la detección de Corepack. Elimine `ENABLE_EXPERIMENTAL_COREPACK` si lo
@@ -85,10 +85,14 @@ La configuración parte de la plantilla oficial
 de ESLint, TypeScript, estilos e imágenes sociales. No se incluyen las
 integraciones opcionales de IA ni el contenido de demostración. Las
 dependencias adicionales se gestionan con `pnpm add` o `pnpm remove`;
-`pnpm lint`, `pnpm typecheck` y `pnpm build` validan el sitio.
+`pnpm lint`, `pnpm typecheck`, `pnpm test` y `pnpm build` validan el sitio.
 
-Los diagramas Mermaid se renderizan mediante un componente Prose sin
-transformar los bloques Markdown, para conservarlos al editar con Studio.
+Los diagramas Mermaid se renderizan con [Pele](https://pele.run/) mediante
+un componente Prose sin transformar los bloques Markdown, para conservarlos
+al editar con Studio. Pele admite la sintaxis de Mermaid 12.1.
+Nuxt Content sigue analizando y almacenando Markdown con MDC; un adaptador
+convierte su árbol al formato de Comark para renderizarlo, también durante
+la vista previa de Studio. MDC permanece como dependencia de Nuxt Content.
 
 Para generar una imagen PNG de alta resolución a partir de un SVG, con Google
 Chrome o Chromium instalado:
