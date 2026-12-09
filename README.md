@@ -93,6 +93,9 @@ al editar con Studio. Pele admite la sintaxis de Mermaid 12.1.
 Nuxt Content sigue analizando y almacenando Markdown con MDC; un adaptador
 convierte su árbol al formato de Comark para renderizarlo, también durante
 la vista previa de Studio. MDC permanece como dependencia de Nuxt Content.
+Para usar un componente de Nuxt UI en Markdown, impórtelo desde `#components`
+y agréguelo al mapa `components` en `docs/app/pages/[...slug].vue`. Por
+ejemplo, `UMarquee` se usa como `::u-marquee` en `docs/content/index.md`.
 
 Para generar una imagen PNG de alta resolución a partir de un SVG, con Google
 Chrome o Chromium instalado:

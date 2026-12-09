@@ -1,0 +1,10 @@
+{
+  "files.associations": {
+    "**/docs/content/**/*.md": "mdc"
+  },
+  "mdc.enableFormatting": true,
+  "[mdc]": {
+    "editor.defaultFormatter": "Nuxt.mdc",
+    "editor.formatOnSave": true
+  }
+}

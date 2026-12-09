@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { UMarquee } from '#components'
 import ProsePre from '~/components/content/ProsePre.vue'
 import { contentToComark } from '~/utils/content-to-comark'
 
@@ -16,7 +17,7 @@ if (!page.value) {
 
 const { data: surround } = await useAsyncData(() => `surround-${path.value}`, () => queryCollectionItemSurroundings('docs', path.value))
 const document = computed(() => page.value?.body ? contentToComark(page.value.body) : undefined)
-const components = { ProsePre }
+const components = { ProsePre, UMarquee }
 
 useSeoMeta({
   title: () => page.value?.title,
