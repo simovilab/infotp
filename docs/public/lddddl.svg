@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-railroad" viewBox="0 0 958 366" width="958" height="366" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_tw:var(--pele-title-weight,bold);--_hw:var(--pele-heading-weight,bold);--_fm:var(--pele-font-mono,ui-monospace, SFMono-Regular, &quot;Cascadia Code&quot;, &quot;IBM Plex Mono&quot;, &quot;Roboto Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Liberation Mono&quot;, Menlo, Monaco, &quot;Consolas&quot;, &quot;Source Code Pro&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,-apple-system, BlinkMacSystemFont, &quot;Inter Variable&quot;, Inter, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="railroad">
+    <text class="pele-title" font-weight="var(--_tw)" text-anchor="middle" xml:space="preserve">
+        <tspan x="479" y="25.6">Nomenclatura Alfanumérica</tspan>
+    </text>
+    <g class="pele-rules" transform="translate(0.5,0.5)" font-size="14" text-anchor="middle">
+        <g class="pele-rule" data-id="LDDDDL">
+            <text class="pele-rule-name" x="8" y="65.6" font-size="16" font-weight="var(--_hw)" text-anchor="start">LDDDDL</text>
+            <path class="pele-edge pele-track" d="M16,103H28M930,103H942M700,103H716M212,103H228M28,103H70M170,103H212M38,133a10,10 0 0 0 10,10M192,143a10,10 0 0 0 10,-10M38,173a10,10 0 0 0 10,10M192,183a10,10 0 0 0 10,-10M38,213a10,10 0 0 0 10,10H61M179,223H192a10,10 0 0 0 10,-10M38,253a10,10 0 0 0 10,10H61M179,263H192a10,10 0 0 0 10,-10M38,293a10,10 0 0 0 10,10H57M183,303H192a10,10 0 0 0 10,-10M28,103a10,10 0 0 1 10,10V333a10,10 0 0 0 10,10H57M183,343H192a10,10 0 0 0 10,-10V113a10,10 0 0 1 10,-10M362,103H378M378,103H398M680,103H700M378,103a10,10 0 0 0 10,-10V88a10,10 0 0 1 10,-10H680a10,10 0 0 1 10,10V93a10,10 0 0 0 10,10M398,103H476M602,103H680M408,143a10,10 0 0 0 10,10M660,153a10,10 0 0 0 10,-10M398,103a10,10 0 0 1 10,10V183a10,10 0 0 0 10,10H434M644,193H660a10,10 0 0 0 10,-10V113a10,10 0 0 1 10,-10M492,153H508M418,153H438M472,153H492M418,153a10,10 0 0 0 10,-10V138a10,10 0 0 1 10,-10H472a10,10 0 0 1 10,10V143a10,10 0 0 0 10,10M716,103H736M910,103H930M716,103a10,10 0 0 0 10,-10V88a10,10 0 0 1 10,-10H910a10,10 0 0 1 10,10V93a10,10 0 0 0 10,10M736,103H764M882,103H910M746,133a10,10 0 0 0 10,10H760M886,143H890a10,10 0 0 0 10,-10M746,173a10,10 0 0 0 10,10H764M882,183H890a10,10 0 0 0 10,-10M736,103a10,10 0 0 1 10,10V213a10,10 0 0 0 10,10M890,223a10,10 0 0 0 10,-10V113a10,10 0 0 1 10,-10" fill="none" stroke="var(--_l)"/>
+            <circle class="pele-marker pele-start" cx="12" cy="103" r="4" fill="var(--_l)"/>
+            <circle class="pele-marker pele-end" cx="946" cy="103" r="4" fill="var(--_l)"/>
+            <g class="pele-node pele-terminal">
+                <rect x="70" y="88" width="100" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="120" y="107.9" font-family="var(--_fm)">L (Limón)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="48" y="128" width="144" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="120" y="147.9" font-family="var(--_fm)">P (Puntarenas)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="48" y="168" width="144" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="120" y="187.9" font-family="var(--_fm)">G (Guanacaste)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="61" y="208" width="118" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="120" y="227.9" font-family="var(--_fm)">H (Heredia)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="61" y="248" width="118" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="120" y="267.9" font-family="var(--_fm)">C (Cartago)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="57" y="288" width="126" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="120" y="307.9" font-family="var(--_fm)">A (Alajuela)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="57" y="328" width="126" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="120" y="347.9" font-family="var(--_fm)">M (San José)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="228" y="88" width="134" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="295" y="107.9" font-family="var(--_fm)">D|DD (cantón)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="476" y="88" width="126" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="539" y="107.9" font-family="var(--_fm)">D|DD (ramal)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="438" y="138" width="34" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="455" y="157.9" font-family="var(--_fm)">0</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="508" y="138" width="152" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="584" y="157.9" font-family="var(--_fm)">D|DD (distrito)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="434" y="178" width="210" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="539" y="197.9" font-family="var(--_fm)">D|DD|DDD (consecutivo)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="764" y="88" width="118" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="823" y="107.9" font-family="var(--_fm)">E (Expreso)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="760" y="128" width="126" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="823" y="147.9" font-family="var(--_fm)">N (Nocturno)</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="764" y="168" width="118" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="823" y="187.9" font-family="var(--_fm)">H (Anillo H</text>
+            </g>
+            <g class="pele-node pele-terminal">
+                <rect x="756" y="208" width="134" height="30" rx="15" fill="var(--_s)" stroke="var(--_b)"/>
+                <text x="823" y="227.9" font-family="var(--_fm)">A (Anillo AH)</text>
+            </g>
+        </g>
+    </g>
+</svg>

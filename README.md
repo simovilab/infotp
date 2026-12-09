@@ -2,6 +2,108 @@
 
 Documentación de la ejecución del proyecto InfoTP.
 
+## Documentación
+
+El sitio usa Nuxt UI, Nuxt Content y Nuxt Studio. Requiere Node.js 24 y pnpm
+12.26.0 (la versión está fijada en `docs/package.json`). Desde `docs/`:
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Abra `http://localhost:3000` y use el botón de Studio para editar las páginas
+en `docs/content/`. Los cambios se guardan en los archivos locales; deben
+confirmarse con Git. `pnpm build` genera la aplicación con servidor para
+Vercel. No use `pnpm generate` para producción: el sitio estático no incluye
+las rutas de autenticación y publicación de Studio.
+
+### Publicación en Vercel
+
+El dominio de producción es `https://tpcr.simovi.org` y la rama de
+producción y publicación de Studio es `docs`.
+
+El repositorio es privado y pertenece a una organización de GitHub:
+[Vercel requiere un equipo Pro para esta integración](https://vercel.com/docs/git).
+Los autores de los commits también deben tener acceso al proyecto en Vercel
+para que sus cambios activen despliegues automáticos.
+
+1. Confirme los cambios de la migración y súbalos a la rama `docs`.
+2. Importe el repositorio `simovilab/infotp` en Vercel usando la integración
+   de GitHub existente. Autorice el acceso al repositorio privado si hace falta.
+3. Configure **Root Directory** como `docs`, **Framework Preset** como
+   **Nuxt** y **Node.js Version** como **24.x**. Mantenga **Output Directory**
+   en su valor automático: no lo cambie a `.output/public`.
+4. Configure **Production Branch** como `docs`. Los comandos de instalación
+   y compilación están en `docs/vercel.json`; la compilación ejecuta ESLint,
+   TypeScript y `nuxt build` antes de publicar.
+5. Active **Automatically expose System Environment Variables** y añada
+   `ENABLE_EXPERIMENTAL_COREPACK=1` en los entornos de compilación para usar
+   la versión de pnpm fijada en `docs/package.json`.
+6. Añada `tpcr.simovi.org` en **Settings → Domains**, asociado a producción.
+   En la zona DNS de `simovi.org`, cree el registro CNAME `tpcr` con el
+   destino exacto indicado por Vercel. Espere la validación del dominio y
+   del certificado HTTPS; no cambie los registros de otros servicios.
+
+### Autenticación de Studio
+
+La conexión entre GitHub y Vercel permite desplegar, pero no sustituye la
+aplicación OAuth necesaria para autenticar a quienes editan con Studio.
+
+1. Cree una aplicación OAuth en
+   [GitHub Developer Settings](https://github.com/settings/developers):
+   - **Homepage URL**: `https://tpcr.simovi.org`
+   - **Authorization callback URL**:
+     `https://tpcr.simovi.org/__nuxt_studio/auth/github`
+2. Añada en Vercel, solo para **Production**, las variables
+   `NUXT_STUDIO_AUTH_GITHUB_CLIENT_ID` y
+   `NUXT_STUDIO_AUTH_GITHUB_CLIENT_SECRET`. No guarde sus valores en Git;
+   `docs/.env.example` contiene únicamente los nombres.
+3. Vuelva a desplegar y abra `https://tpcr.simovi.org/_studio`. Autorice la
+   aplicación OAuth para acceder al repositorio privado y a la organización
+   si GitHub lo solicita. La cuenta editora necesita permiso para escribir
+   en la rama `docs`.
+
+Al publicar, Studio crea un commit en `docs/content/` o `docs/public/` de
+la rama `docs`. La integración Git de Vercel inicia otra compilación y
+actualiza producción únicamente si pasan sus validaciones. GitHub Actions
+también valida las solicitudes de cambio y los pushes a `docs`, sin
+desplegar en GitHub Pages ni requerir secretos de Vercel.
+
+Otras ramas generan despliegues de vista previa. Para editar desde una vista
+previa, configure una aplicación OAuth independiente con una URL de callback
+estable y credenciales limitadas a ese entorno; no reutilice las credenciales
+de producción. Studio detecta la rama del despliegue mediante las variables
+de sistema de Vercel. Las protecciones de rama deben permitir su flujo de
+publicación; si exigen solicitudes de cambio, no será posible publicar
+directamente desde Studio.
+
+Después del primer despliegue, compruebe el acceso público al sitio, el inicio
+de sesión en Studio y la publicación de una edición pequeña. El commit debe
+aparecer en la rama `docs` y desencadenar un despliegue de producción correcto.
+
+La configuración parte de la plantilla oficial
+[Nuxt UI Docs](https://github.com/nuxt-ui-templates/docs), con sus herramientas
+de ESLint, TypeScript, estilos e imágenes sociales. No se incluyen las
+integraciones opcionales de IA ni el contenido de demostración. Las
+dependencias adicionales se gestionan con `pnpm add` o `pnpm remove`;
+`pnpm lint`, `pnpm typecheck` y `pnpm build` validan el sitio.
+
+Los diagramas Mermaid se renderizan mediante un componente Prose sin
+transformar los bloques Markdown, para conservarlos al editar con Studio.
+
+Para generar una imagen PNG de alta resolución a partir de un SVG, con Google
+Chrome o Chromium instalado:
+
+```sh
+uv run python scripts/render_site_architecture.py docs/public/nomenclature.svg
+```
+
+El comando genera `docs/public/nomenclature_hires.png` a cuatro veces la
+resolución del SVG y con fondo transparente. Sustituye la ruta para convertir
+otro SVG; si ya existe un PNG con el sufijo `_hires`, se sobrescribe. Sin
+argumentos, el comando sigue generando `docs/public/site_architecture_hires.png`.
+
 | Código | Nombre                                                | Tipo de resultado                     |
 | ------ | ----------------------------------------------------- | ------------------------------------- |
 | C1P1   | Documentación de datos GTFS Schedule y Alerts         | Sitio web estático (público)          |

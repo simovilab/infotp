@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-mindmap" viewBox="0 0 767 520" width="767" height="520" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_fm:var(--pele-font-mono,ui-monospace, SFMono-Regular, &quot;Cascadia Code&quot;, &quot;IBM Plex Mono&quot;, &quot;Roboto Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Liberation Mono&quot;, Menlo, Monaco, &quot;Consolas&quot;, &quot;Source Code Pro&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,-apple-system, BlinkMacSystemFont, &quot;Inter Variable&quot;, Inter, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="mindmap">
+    <g transform="translate(356.33,256)">
+        <g class="pele-branch pele-section-0">
+            <g class="pele-edges" fill="none" stroke="var(--pele-series-1,#4c78a8)" stroke-width="1.5">
+                <path class="pele-edge" d="M43.16,0C69.16,0 69.16,-113 95.16,-113"/>
+                <path class="pele-edge" d="M177.15,-113C195.15,-113 195.15,-233 213.15,-233"/>
+                <path class="pele-edge" d="M278.4,-233C296.4,-233 296.4,-233 314.4,-233"/>
+                <path class="pele-edge" d="M177.15,-113C195.15,-113 195.15,-185 213.15,-185"/>
+                <path class="pele-edge" d="M304.02,-185C322.02,-185 322.02,-185 340.02,-185"/>
+                <path class="pele-edge" d="M177.15,-113C195.15,-113 195.15,-137 213.15,-137"/>
+                <path class="pele-edge" d="M295.6,-137C313.6,-137 313.6,-137 331.6,-137"/>
+                <path class="pele-edge" d="M177.15,-113C195.15,-113 195.15,-89 213.15,-89"/>
+                <path class="pele-edge" d="M280.3,-89C298.3,-89 298.3,-89 316.3,-89"/>
+                <path class="pele-edge" d="M177.15,-113C195.15,-113 195.15,-41 213.15,-41"/>
+                <path class="pele-edge" d="M285.1,-41C303.1,-41 303.1,-41 321.1,-41"/>
+                <path class="pele-edge" d="M177.15,-113C195.15,-113 195.15,7 213.15,7"/>
+                <path class="pele-edge" d="M288.2,7C306.2,7 306.2,7 324.2,7"/>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Servicio" transform="translate(136.16,-113)">
+                <rect x="-41" y="-15" width="81.99" height="30" rx="15" fill="var(--pele-series-1,#4c78a8)" fill-opacity="0.22" stroke="var(--pele-series-1,#4c78a8)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Servicio</text>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Rutas" transform="translate(245.78,-233)">
+                <rect x="-32.62" y="-15" width="65.24" height="30" rx="15" fill="var(--pele-series-1,#4c78a8)" fill-opacity="0.22" stroke="var(--pele-series-1,#4c78a8)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Rutas</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Ruta" transform="translate(336.99,-233)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Ruta</text>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Regiones" transform="translate(258.59,-185)">
+                <rect x="-45.43" y="-15" width="90.87" height="30" rx="15" fill="var(--pele-series-1,#4c78a8)" fill-opacity="0.22" stroke="var(--pele-series-1,#4c78a8)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Regiones</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Región" transform="translate(371.01,-185)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Región</text>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Paradas" transform="translate(254.38,-137)">
+                <rect x="-41.22" y="-15" width="82.45" height="30" rx="15" fill="var(--pele-series-1,#4c78a8)" fill-opacity="0.22" stroke="var(--pele-series-1,#4c78a8)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Paradas</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Parada" transform="translate(362.79,-137)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Parada</text>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Viajes" transform="translate(246.73,-89)">
+                <rect x="-33.57" y="-15" width="67.15" height="30" rx="15" fill="var(--pele-series-1,#4c78a8)" fill-opacity="0.22" stroke="var(--pele-series-1,#4c78a8)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Viajes</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Viaje" transform="translate(339.85,-89)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Viaje</text>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Tarifas" transform="translate(249.13,-41)">
+                <rect x="-35.97" y="-15" width="71.95" height="30" rx="15" fill="var(--pele-series-1,#4c78a8)" fill-opacity="0.22" stroke="var(--pele-series-1,#4c78a8)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Tarifas</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Producto" transform="translate(360.3,-41)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Producto</text>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Alertas" transform="translate(250.68,7)">
+                <rect x="-37.52" y="-15" width="75.05" height="30" rx="15" fill="var(--pele-series-1,#4c78a8)" fill-opacity="0.22" stroke="var(--pele-series-1,#4c78a8)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Alertas</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Alerta" transform="translate(351.69,7)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Alerta</text>
+            </g>
+        </g>
+        <g class="pele-branch pele-section-1">
+            <g class="pele-edges" fill="none" stroke="var(--pele-series-2,#f58518)" stroke-width="1.5">
+                <path class="pele-edge" d="M43.16,0C69.16,0 69.16,113 95.16,113"/>
+                <path class="pele-edge" d="M177.73,113C195.73,113 195.73,65 213.73,65"/>
+                <path class="pele-edge" d="M296.44,65C314.44,65 314.44,65 332.44,65"/>
+                <path class="pele-edge" d="M177.73,113C195.73,113 195.73,113 213.73,113"/>
+                <path class="pele-edge" d="M295.44,113C313.44,113 313.44,113 331.44,113"/>
+                <path class="pele-edge" d="M177.73,113C195.73,113 195.73,161 213.73,161"/>
+                <path class="pele-edge" d="M270.25,161C288.25,161 288.25,161 306.25,161"/>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Editorial" transform="translate(136.45,113)">
+                <rect x="-41.29" y="-15" width="82.57" height="30" rx="15" fill="var(--pele-series-2,#f58518)" fill-opacity="0.22" stroke="var(--pele-series-2,#f58518)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Editorial</text>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Noticias" transform="translate(255.08,65)">
+                <rect x="-41.35" y="-15" width="82.7" height="30" rx="15" fill="var(--pele-series-2,#f58518)" fill-opacity="0.22" stroke="var(--pele-series-2,#f58518)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Noticias</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Artículo" transform="translate(366.48,65)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Artículo</text>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Eventos" transform="translate(254.58,113)">
+                <rect x="-40.85" y="-15" width="81.7" height="30" rx="15" fill="var(--pele-series-2,#f58518)" fill-opacity="0.22" stroke="var(--pele-series-2,#f58518)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Eventos</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Evento" transform="translate(362.26,113)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Evento</text>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Blog" transform="translate(241.99,161)">
+                <rect x="-28.26" y="-15" width="56.52" height="30" rx="15" fill="var(--pele-series-2,#f58518)" fill-opacity="0.22" stroke="var(--pele-series-2,#f58518)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Blog</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Post" transform="translate(328.37,161)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Post</text>
+            </g>
+        </g>
+        <g class="pele-branch pele-section-2">
+            <g class="pele-edges" fill="none" stroke="var(--pele-series-3,#54a24b)" stroke-width="1.5">
+                <path class="pele-edge" d="M-43.16,0C-69.16,0 -69.16,-164 -95.16,-164"/>
+                <path class="pele-edge" d="M-200.81,-164C-218.81,-164 -218.81,-212 -236.81,-212"/>
+                <path class="pele-edge" d="M-200.81,-164C-218.81,-164 -218.81,-180 -236.81,-180"/>
+                <path class="pele-edge" d="M-200.81,-164C-218.81,-164 -218.81,-148 -236.81,-148"/>
+                <path class="pele-edge" d="M-200.81,-164C-218.81,-164 -218.81,-116 -236.81,-116"/>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Informativo" transform="translate(-147.99,-164)">
+                <rect x="-52.82" y="-15" width="105.65" height="30" rx="15" fill="var(--pele-series-3,#54a24b)" fill-opacity="0.22" stroke="var(--pele-series-3,#54a24b)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Informativo</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Recursos" transform="translate(-276.45,-212)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Recursos</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Guía de uso" transform="translate(-285.69,-180)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Guía de uso</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Turismo" transform="translate(-271.77,-148)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Turismo</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Accesibilidad" transform="translate(-290.76,-116)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Accesibilidad</text>
+            </g>
+        </g>
+        <g class="pele-branch pele-section-3">
+            <g class="pele-edges" fill="none" stroke="var(--pele-series-4,#e45756)" stroke-width="1.5">
+                <path class="pele-edge" d="M-43.16,0C-69.16,0 -69.16,-16 -95.16,-16"/>
+                <path class="pele-edge" d="M-206.5,-16C-224.5,-16 -224.5,-64 -242.5,-64"/>
+                <path class="pele-edge" d="M-206.5,-16C-224.5,-16 -224.5,-32 -242.5,-32"/>
+                <path class="pele-edge" d="M-206.5,-16C-224.5,-16 -224.5,0 -242.5,0"/>
+                <path class="pele-edge" d="M-206.5,-16C-224.5,-16 -224.5,32 -242.5,32"/>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Institucional" transform="translate(-150.83,-16)">
+                <rect x="-55.67" y="-15" width="111.34" height="30" rx="15" fill="var(--pele-series-4,#e45756)" fill-opacity="0.22" stroke="var(--pele-series-4,#e45756)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Institucional</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Preguntas" transform="translate(-285.39,-64)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Preguntas</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Legal" transform="translate(-267.95,-32)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Legal</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Contacto" transform="translate(-281.82,0)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Contacto</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Sobre el sitio" transform="translate(-295.42,32)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Sobre el sitio</text>
+            </g>
+        </g>
+        <g class="pele-branch pele-section-4">
+            <g class="pele-edges" fill="none" stroke="var(--pele-series-5,#72b7b2)" stroke-width="1.5">
+                <path class="pele-edge" d="M-43.16,0C-69.16,0 -69.16,164 -95.16,164"/>
+                <path class="pele-edge" d="M-177.01,164C-195.01,164 -195.01,84 -213.01,84"/>
+                <path class="pele-edge" d="M-177.01,164C-195.01,164 -195.01,116 -213.01,116"/>
+                <path class="pele-edge" d="M-177.01,164C-195.01,164 -195.01,148 -213.01,148"/>
+                <path class="pele-edge" d="M-177.01,164C-195.01,164 -195.01,180 -213.01,180"/>
+                <path class="pele-edge" d="M-177.01,164C-195.01,164 -195.01,212 -213.01,212"/>
+                <path class="pele-edge" d="M-177.01,164C-195.01,164 -195.01,244 -213.01,244"/>
+            </g>
+            <g class="pele-node pele-shape-branch" data-id="Sistema" transform="translate(-136.08,164)">
+                <rect x="-40.92" y="-15" width="81.84" height="30" rx="15" fill="var(--pele-series-5,#72b7b2)" fill-opacity="0.22" stroke="var(--pele-series-5,#72b7b2)"/>
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Sistema</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Operadores" transform="translate(-261.86,84)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Operadores</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Diseño" transform="translate(-244.01,116)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Diseño</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Desarrolladores" transform="translate(-276.22,148)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Desarrolladores</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Datos" transform="translate(-240.21,180)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Datos</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="Documentación" transform="translate(-276.03,212)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">Documentación</text>
+            </g>
+            <g class="pele-node pele-shape-text" data-id="GTFS" transform="translate(-238.98,244)">
+                <text class="pele-label" x="0" y="5.6" text-anchor="middle">GTFS</text>
+            </g>
+        </g>
+        <g class="pele-node pele-shape-circle pele-root" data-id="root" transform="translate(0,0)">
+            <circle r="43.16" fill="var(--_s)" stroke="var(--_b)"/>
+            <text class="pele-label" x="0" y="5.6" text-anchor="middle">Sitio web</text>
+        </g>
+    </g>
+</svg>

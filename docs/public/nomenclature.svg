@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-flowchart" viewBox="0 0 874 570" width="874" height="570" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_r:var(--pele-radius,4px);--_fm:var(--pele-font-mono,ui-monospace, SFMono-Regular, &quot;Cascadia Code&quot;, &quot;IBM Plex Mono&quot;, &quot;Roboto Mono&quot;, &quot;DejaVu Sans Mono&quot;, &quot;Liberation Mono&quot;, Menlo, Monaco, &quot;Consolas&quot;, &quot;Source Code Pro&quot;, monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,-apple-system, BlinkMacSystemFont, &quot;Inter Variable&quot;, Inter, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="flowchart">
+    <g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round">
+        <g class="pele-edge" data-id="L_I_M_0">
+            <path d="M290.39,56C290.39,67.5 220.72,67.5 220.72,79L220.72,85"/>
+            <path class="pele-marker" d="M220.72,92L217.36,84L224.08,84Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_I_C_0">
+            <path d="M306.39,56C306.39,67.5 376.05,67.5 376.05,79L376.05,85"/>
+            <path class="pele-marker" d="M376.05,92L372.69,84L379.41,84Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_C_N_0">
+            <path d="M360.39,158C360.39,169.5 252.42,169.5 252.42,181L252.42,187"/>
+            <path class="pele-marker" d="M252.42,194L249.06,186L255.78,186Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_N_NC1_0">
+            <path d="M236.79,242C236.79,269.5 158.72,269.5 158.72,297L158.72,303"/>
+            <path class="pele-marker" d="M158.72,310L155.36,302L162.08,302Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_N_B1_0">
+            <path d="M252.79,242L252.79,270C252.79,283.5 300.7,283.5 300.7,297L300.7,303"/>
+            <path class="pele-marker" d="M300.7,310L297.34,302L304.06,302Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_N_CT1_0">
+            <path d="M268.79,242C268.79,259.36 298.98,270 348.24,270C397.5,270 427.69,280.26 427.69,297L427.69,303"/>
+            <path class="pele-marker" d="M427.69,310L424.33,302L431.05,302Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_C_A_0">
+            <path d="M391.72,158C391.72,169.5 547.97,169.5 547.97,181L547.97,187"/>
+            <path class="pele-marker" d="M547.97,194L544.61,186L551.33,186Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_A_F_0">
+            <path d="M547.97,242L547.97,303"/>
+            <path class="pele-marker" d="M547.97,310L544.61,302L551.33,302Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_F_L_0">
+            <path d="M531.31,376C531.31,382.05 181.8,392.95 181.8,399L181.8,405"/>
+            <path class="pele-marker" d="M181.8,412L178.44,404L185.16,404Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_L_R_0">
+            <path d="M168.3,460C168.3,471.5 59.88,471.5 59.88,483L59.88,489"/>
+            <path class="pele-marker" d="M59.88,496L56.52,488L63.24,488Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_L_SP_0">
+            <path d="M201.8,460L201.8,489"/>
+            <path class="pele-marker" d="M201.8,496L198.44,488L205.16,488Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_F_D_0">
+            <path d="M547.31,376L547.31,405"/>
+            <path class="pele-marker" d="M547.31,412L543.95,404L550.67,404Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_D_NC2_0">
+            <path d="M508.14,460C508.14,471.5 357.71,471.5 357.71,483L357.71,489"/>
+            <path class="pele-marker" d="M357.71,496L354.35,488L361.07,488Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_D_B2_0">
+            <path d="M524.14,460C524.14,471.5 499.69,471.5 499.69,483L499.69,489"/>
+            <path class="pele-marker" d="M499.69,496L496.33,488L503.05,488Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_D_CT2_0">
+            <path d="M563.33,460C563.33,471.5 626.67,471.5 626.67,483L626.67,489"/>
+            <path class="pele-marker" d="M626.67,496L623.31,488L630.03,488Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_F_LF_0">
+            <path d="M563.31,376C563.31,386.09 772.95,388.91 772.95,399L772.95,405"/>
+            <path class="pele-marker" d="M772.95,412L769.59,404L776.31,404Z" fill="var(--_l)" stroke="none"/>
+        </g>
+        <g class="pele-edge" data-id="L_LF_TS_0">
+            <path d="M772.95,460L772.95,489"/>
+            <path class="pele-marker" d="M772.95,496L769.59,488L776.31,488Z" fill="var(--_l)" stroke="none"/>
+        </g>
+    </g>
+    <g class="pele-nodes">
+        <g class="pele-node pele-shape-rect" data-id="I" transform="translate(298.39,32)">
+            <rect x="-37.03" y="-24" width="74.05" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" x="0" y="5.6" text-anchor="middle">Inicio</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="M" transform="translate(220.72,125)">
+            <rect x="-67.67" y="-33" width="135.34" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" text-anchor="middle" xml:space="preserve">
+                <tspan x="0" y="-4.9">Mantener</tspan>
+                <tspan x="0" y="16.1">nomenclatura</tspan>
+            </text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="C" transform="translate(376.05,125)">
+            <rect x="-67.67" y="-33" width="135.34" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" text-anchor="middle" xml:space="preserve">
+                <tspan x="0" y="-4.9">Cambiar</tspan>
+                <tspan x="0" y="16.1">nomenclatura</tspan>
+            </text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="N" transform="translate(252.42,218)">
+            <rect x="-53.11" y="-24" width="106.23" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" x="0" y="5.6" text-anchor="middle">Numérico</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="NC1" transform="translate(158.72,343)">
+            <rect x="-65.87" y="-33" width="131.75" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" text-anchor="middle" xml:space="preserve">
+                <tspan x="0" y="-4.9">Números</tspan>
+                <tspan x="0" y="16.1">consecutivos</tspan>
+            </text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="B1" transform="translate(300.7,343)">
+            <rect x="-56.1" y="-33" width="112.2" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" text-anchor="middle" xml:space="preserve">
+                <tspan x="0" y="-4.9">Bloques</tspan>
+                <tspan x="0" y="16.1">100, 200...</tspan>
+            </text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="CT1" transform="translate(427.69,343)">
+            <rect x="-50.88" y="-33" width="101.77" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" text-anchor="middle" xml:space="preserve">
+                <tspan x="0" y="-4.9">Código</tspan>
+                <tspan x="0" y="16.1">territorial</tspan>
+            </text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="A" transform="translate(547.97,218)">
+            <rect x="-65.82" y="-24" width="131.65" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" x="0" y="5.6" text-anchor="middle">Alfanumérico</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="F" transform="translate(547.97,343)">
+            <rect x="-49.4" y="-33" width="98.8" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" text-anchor="middle" xml:space="preserve">
+                <tspan x="0" y="-4.9">Formato</tspan>
+                <tspan x="0" y="16.1">LDDDDL</tspan>
+            </text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="L" transform="translate(181.8,436)">
+            <rect x="-65.5" y="-24" width="130.99" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" x="0" y="5.6" text-anchor="middle">Letra inicial L</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="R" transform="translate(59.88,520)">
+            <rect x="-51.88" y="-24" width="103.77" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" x="0" y="5.6" text-anchor="middle">Arbitrario</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="SP" transform="translate(201.8,529)">
+            <rect x="-70.04" y="-33" width="140.07" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" text-anchor="middle" xml:space="preserve">
+                <tspan x="0" y="-4.9">Segmentación</tspan>
+                <tspan x="0" y="16.1">provincial</tspan>
+            </text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="D" transform="translate(547.31,436)">
+            <rect x="-68.03" y="-24" width="136.05" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" x="0" y="5.6" text-anchor="middle">Dígitos DDDD</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="NC2" transform="translate(357.71,529)">
+            <rect x="-65.87" y="-33" width="131.75" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" text-anchor="middle" xml:space="preserve">
+                <tspan x="0" y="-4.9">Números</tspan>
+                <tspan x="0" y="16.1">consecutivos</tspan>
+            </text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="B2" transform="translate(499.69,529)">
+            <rect x="-56.1" y="-33" width="112.2" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" text-anchor="middle" xml:space="preserve">
+                <tspan x="0" y="-4.9">Bloques</tspan>
+                <tspan x="0" y="16.1">100, 200...</tspan>
+            </text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="CT2" transform="translate(626.67,529)">
+            <rect x="-50.88" y="-33" width="101.77" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" text-anchor="middle" xml:space="preserve">
+                <tspan x="0" y="-4.9">Código</tspan>
+                <tspan x="0" y="16.1">territorial</tspan>
+            </text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="LF" transform="translate(772.95,436)">
+            <rect x="-92.64" y="-24" width="185.29" height="48" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" x="0" y="5.6" text-anchor="middle">Letra modificadora L</text>
+        </g>
+        <g class="pele-node pele-shape-rect" data-id="TS" transform="translate(772.95,529)">
+            <rect x="-75.4" y="-33" width="150.8" height="66" fill="var(--_s)" stroke="var(--_b)" style="rx:var(--_r)"/>
+            <text class="pele-label" text-anchor="middle" xml:space="preserve">
+                <tspan x="0" y="-4.9">Tipo de servicio</tspan>
+                <tspan x="0" y="16.1">E, N, H, A, etc.</tspan>
+            </text>
+        </g>
+    </g>
+</svg>
