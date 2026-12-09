@@ -21,25 +21,23 @@ las rutas de autenticación y publicación de Studio.
 ### Publicación en Vercel
 
 El dominio de producción es `https://tpcr.simovi.org` y la rama de
-producción y publicación de Studio es `docs`.
+producción y publicación de Studio es `docs`. El repositorio de despliegue
+es `simovilab/tpcr`, que es público.
 
-El repositorio es privado y pertenece a una organización de GitHub:
-[Vercel requiere un equipo Pro para esta integración](https://vercel.com/docs/git).
-Los autores de los commits también deben tener acceso al proyecto en Vercel
-para que sus cambios activen despliegues automáticos.
-
-1. Confirme los cambios de la migración y súbalos a la rama `docs`.
-2. Importe el repositorio `simovilab/infotp` en Vercel usando la integración
-   de GitHub existente. Autorice el acceso al repositorio privado si hace falta.
+1. Confirme los cambios de la migración y súbalos a la rama `docs` del
+   repositorio `simovilab/tpcr`.
+2. Importe el repositorio `simovilab/tpcr` en Vercel usando la integración
+   de GitHub existente.
 3. Configure **Root Directory** como `docs`, **Framework Preset** como
    **Nuxt** y **Node.js Version** como **24.x**. Mantenga **Output Directory**
    en su valor automático: no lo cambie a `.output/public`.
 4. Configure **Production Branch** como `docs`. Los comandos de instalación
    y compilación están en `docs/vercel.json`; la compilación ejecuta ESLint,
    TypeScript y `nuxt build` antes de publicar.
-5. Active **Automatically expose System Environment Variables** y añada
-   `ENABLE_EXPERIMENTAL_COREPACK=1` en los entornos de compilación para usar
-   la versión de pnpm fijada en `docs/package.json`.
+5. Active **Automatically expose System Environment Variables**. Los comandos
+   de Vercel ejecutan explícitamente pnpm 12.26.0 mediante `npx`, sin depender
+   de la detección de Corepack. Elimine `ENABLE_EXPERIMENTAL_COREPACK` si lo
+   había añadido. La versión debe coincidir con `docs/package.json` y CI.
 6. Añada `tpcr.simovi.org` en **Settings → Domains**, asociado a producción.
    En la zona DNS de `simovi.org`, cree el registro CNAME `tpcr` con el
    destino exacto indicado por Vercel. Espere la validación del dominio y
@@ -60,7 +58,7 @@ aplicación OAuth necesaria para autenticar a quienes editan con Studio.
    `NUXT_STUDIO_AUTH_GITHUB_CLIENT_SECRET`. No guarde sus valores en Git;
    `docs/.env.example` contiene únicamente los nombres.
 3. Vuelva a desplegar y abra `https://tpcr.simovi.org/_studio`. Autorice la
-   aplicación OAuth para acceder al repositorio privado y a la organización
+   aplicación OAuth para publicar en el repositorio y acceder a la organización
    si GitHub lo solicita. La cuenta editora necesita permiso para escribir
    en la rama `docs`.
 

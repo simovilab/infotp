@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nuxtjs",
-  "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm lint && pnpm typecheck && pnpm build"
+  "installCommand": "npx --yes pnpm@12.26.0 install --frozen-lockfile",
+  "buildCommand": "npx --yes --package=pnpm@12.26.0 --call 'pnpm lint && pnpm typecheck && pnpm build'"
 }

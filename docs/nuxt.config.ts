@@ -76,8 +76,9 @@ export default defineNuxtConfig({
     repository: {
       provider: 'github',
       owner: 'simovilab',
-      repo: 'infotp',
+      repo: 'tpcr',
       branch: 'docs',
+      private: false,
       rootDir: 'docs'
     }
   }
