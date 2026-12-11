@@ -22,7 +22,7 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
 
   site: {
-    url: 'https://tpcr.simovi.org'
+    url: 'https://infotp.simovi.org'
   },
 
   content: {
@@ -82,7 +82,7 @@ export default defineNuxtConfig({
     repository: {
       provider: 'github',
       owner: 'simovilab',
-      repo: 'tpcr',
+      repo: 'infotp',
       branch: 'docs',
       private: false,
       rootDir: 'docs'

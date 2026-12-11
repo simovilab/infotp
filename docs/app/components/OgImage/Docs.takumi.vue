@@ -47,7 +47,7 @@ defineProps<{
       <div class="flex items-center gap-4">
         <span class="text-3xl font-bold text-highlighted">InfoTP</span>
         <div class="h-px flex-1 bg-border" />
-        <span class="text-xl text-dimmed">tpcr.simovi.org</span>
+        <span class="text-xl text-dimmed">infotp.simovi.org</span>
       </div>
     </div>
   </div>

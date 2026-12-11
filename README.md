@@ -20,28 +20,28 @@ las rutas de autenticación y publicación de Studio.
 
 ### Publicación en Vercel
 
-El dominio de producción es `https://tpcr.simovi.org` y la rama de
+El dominio de producción es `https://infotp.simovi.org` y la rama de
 producción y publicación de Studio es `docs`. El repositorio de despliegue
-es `simovilab/tpcr`, que es público.
+es `simovilab/infotp`, que es público.
 
 1. Confirme los cambios de la migración y súbalos a la rama `docs` del
-   repositorio `simovilab/tpcr`.
-2. Importe el repositorio `simovilab/tpcr` en Vercel usando la integración
-   de GitHub existente.
+repositorio `simovilab/infotp`.
+2. Importe el repositorio `simovilab/infotp` en Vercel usando la integración
+de GitHub existente.
 3. Configure **Root Directory** como `docs`, **Framework Preset** como
-   **Nuxt** y **Node.js Version** como **26.x**. Mantenga **Output Directory**
-   en su valor automático: no lo cambie a `.output/public`.
+**Nuxt** y **Node.js Version** como **26.x**. Mantenga **Output Directory**
+en su valor automático: no lo cambie a `.output/public`.
 4. Configure **Production Branch** como `docs`. Los comandos de instalación
-   y compilación están en `docs/vercel.json`; la compilación ejecuta ESLint,
-   TypeScript, las pruebas y `nuxt build` antes de publicar.
+y compilación están en `docs/vercel.json`; la compilación ejecuta ESLint,
+TypeScript, las pruebas y `nuxt build` antes de publicar.
 5. Active **Automatically expose System Environment Variables**. Los comandos
-   de Vercel ejecutan explícitamente pnpm 12.26.0 mediante `npx`, sin depender
-   de la detección de Corepack. Elimine `ENABLE_EXPERIMENTAL_COREPACK` si lo
-   había añadido. La versión debe coincidir con `docs/package.json` y CI.
-6. Añada `tpcr.simovi.org` en **Settings → Domains**, asociado a producción.
-   En la zona DNS de `simovi.org`, cree el registro CNAME `tpcr` con el
-   destino exacto indicado por Vercel. Espere la validación del dominio y
-   del certificado HTTPS; no cambie los registros de otros servicios.
+de Vercel ejecutan explícitamente pnpm 12.26.0 mediante `npx`, sin depender
+de la detección de Corepack. Elimine `ENABLE_EXPERIMENTAL_COREPACK` si lo
+había añadido. La versión debe coincidir con `docs/package.json` y CI.
+6. Añada `infotp.simovi.org` en **Settings → Domains**, asociado a producción.
+En la zona DNS de `simovi.org`, cree el registro CNAME `infotp` con el
+destino exacto indicado por Vercel. Espere la validación del dominio y
+del certificado HTTPS; no cambie los registros de otros servicios.
 
 ### Autenticación de Studio
 
@@ -49,18 +49,18 @@ La conexión entre GitHub y Vercel permite desplegar, pero no sustituye la
 aplicación OAuth necesaria para autenticar a quienes editan con Studio.
 
 1. Cree una aplicación OAuth en
-   [GitHub Developer Settings](https://github.com/settings/developers):
-   - **Homepage URL**: `https://tpcr.simovi.org`
-   - **Authorization callback URL**:
-     `https://tpcr.simovi.org/__nuxt_studio/auth/github`
+[GitHub Developer Settings](https://github.com/settings/developers):
+- **Homepage URL**: `https://infotp.simovi.org`
+- **Authorization callback URL**:
+`https://infotp.simovi.org/__nuxt_studio/auth/github`
 2. Añada en Vercel, solo para **Production**, las variables
-   `NUXT_STUDIO_AUTH_GITHUB_CLIENT_ID` y
-   `NUXT_STUDIO_AUTH_GITHUB_CLIENT_SECRET`. No guarde sus valores en Git;
-   `docs/.env.example` contiene únicamente los nombres.
-3. Vuelva a desplegar y abra `https://tpcr.simovi.org/_studio`. Autorice la
-   aplicación OAuth para publicar en el repositorio y acceder a la organización
-   si GitHub lo solicita. La cuenta editora necesita permiso para escribir
-   en la rama `docs`.
+`NUXT_STUDIO_AUTH_GITHUB_CLIENT_ID` y
+`NUXT_STUDIO_AUTH_GITHUB_CLIENT_SECRET`. No guarde sus valores en Git;
+`docs/.env.example` contiene únicamente los nombres.
+3. Vuelva a desplegar y abra `https://infotp.simovi.org/_studio`. Autorice la
+aplicación OAuth para publicar en el repositorio y acceder a la organización
+si GitHub lo solicita. La cuenta editora necesita permiso para escribir
+en la rama `docs`.
 
 Al publicar, Studio crea un commit en `docs/content/` o `docs/public/` de
 la rama `docs`. La integración Git de Vercel inicia otra compilación y
