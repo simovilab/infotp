@@ -4,7 +4,7 @@ Documentación de la ejecución del proyecto InfoTP.
 
 ## Documentación
 
-El sitio usa Nuxt UI, Nuxt Content y Nuxt Studio. Requiere Node.js 24 y pnpm
+El sitio usa Nuxt UI, Nuxt Content y Nuxt Studio. Requiere Node.js 26 y pnpm
 12.26.0 (la versión está fijada en `docs/package.json`). Desde `docs/`:
 
 ```sh
@@ -29,7 +29,7 @@ es `simovilab/tpcr`, que es público.
 2. Importe el repositorio `simovilab/tpcr` en Vercel usando la integración
    de GitHub existente.
 3. Configure **Root Directory** como `docs`, **Framework Preset** como
-   **Nuxt** y **Node.js Version** como **24.x**. Mantenga **Output Directory**
+   **Nuxt** y **Node.js Version** como **26.x**. Mantenga **Output Directory**
    en su valor automático: no lo cambie a `.output/public`.
 4. Configure **Production Branch** como `docs`. Los comandos de instalación
    y compilación están en `docs/vercel.json`; la compilación ejecuta ESLint,

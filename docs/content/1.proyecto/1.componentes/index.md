@@ -1,5 +1,5 @@
 ---
-title: Componentes del proyecto
+title: Componentes
 description: Resumen de los siete componentes y los resultados esperados del proyecto.
 navigation:
   icon: i-lucide-list-checks
